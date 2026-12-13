@@ -1,40 +1,38 @@
 import type { ItineraryDay } from '../types/itinerary'
 
-// The supplied brief included the trip overview only. Timings and amounts below
-// are clearly provisional planning estimates and should be reviewed before booking.
 export const itinerary: ItineraryDay[] = [
   {
     id: 'arrival', date: '2026-12-25', title: 'A Christmas arrival',
-    description: 'Land in Melbourne, settle in and ease into the summer holiday together.',
-    category: 'arrival', highlights: ['Airport arrival', 'Bundoora home base', 'A relaxed first evening'],
+    description: 'Land at Melbourne Airport at 10:50pm, then make your way to the family home base.',
+    category: 'arrival', highlights: ['10:50pm landing', 'Bundoora home base', 'A quiet first night'],
     activities: [
-      { id: 'arrival-flight', time: 'Afternoon', title: 'Arrive in Melbourne', destination: 'Melbourne Airport', category: 'arrival', bookingStatus: 'pending' },
-      { id: 'arrival-transfer', time: 'Later', title: 'Travel to Bundoora', destination: 'Bundoora, Victoria', category: 'arrival', bookingStatus: 'pending' },
+      { id: 'arrival-flight', time: '10:50pm', title: 'Land in Melbourne', destination: 'Melbourne Airport', category: 'arrival', bookingStatus: 'confirmed' },
+      { id: 'arrival-transfer', time: 'After landing', title: 'Travel to Bundoora', description: 'Allow time for baggage collection and the airport transfer.', destination: 'Bundoora, Victoria', category: 'arrival', bookingStatus: 'pending' },
       { id: 'arrival-evening', time: 'Evening', title: 'Unpack & unwind', description: 'Keep the first night flexible after the journey.', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
-    ], transport: 'Airport transfer', mapWaypoints: ['Melbourne Airport'], budget: { attractions: { min: 0, max: 0 }, dining: { min: 0, max: 0 }, transportation: { min: 0, max: 180 }, optional: { min: 0, max: 0 } },
+    ], transport: 'Airport transfer', mapWaypoints: ['Melbourne Airport'],
     travelNote: 'Christmas Day hours and transport availability can vary. Confirm the arrival transfer closer to departure.',
   },
   {
-    id: 'boxing-day', date: '2026-12-26', title: 'A little sparkle & a birthday',
-    description: 'A relaxed city wander for Boxing Day shopping, followed by a family birthday celebration.',
+    id: 'boxing-day', date: '2026-12-26', title: 'A birthday in Clyde North',
+    description: 'Keep the day relaxed before the confirmed family birthday party in Clyde North.',
     category: 'celebration', highlights: ['Boxing Day atmosphere', 'City shopping', 'Birthday party'],
     activities: [
       { id: 'boxing-city', time: 'Late morning', title: 'Head into the city', destination: 'Melbourne CBD', category: 'shopping', bookingStatus: 'free' },
       { id: 'boxing-shopping', time: 'Afternoon', title: 'Boxing Day shopping', description: 'Choose a few favourite city stores and enjoy the festive buzz.', destination: 'Melbourne CBD', category: 'shopping', bookingStatus: 'optional' },
-      { id: 'boxing-birthday', time: 'Evening', title: 'Birthday party', destination: 'Melbourne', category: 'celebration', bookingStatus: 'pending' },
-    ], transport: 'Public transport or car', mapWaypoints: ['Melbourne CBD'], budget: { attractions: { min: 0, max: 0 }, dining: { min: 80, max: 140 }, transportation: { min: 0, max: 80 }, optional: { min: 0, max: 200 } },
+      { id: 'boxing-birthday', time: '7:00pm', title: 'Confirmed birthday party', destination: 'Clyde North, Victoria', category: 'celebration', bookingStatus: 'confirmed' },
+    ], transport: 'Public transport or car', mapWaypoints: ['Melbourne CBD'],
     travelNote: 'Holiday opening hours and public transport timetables may differ.',
   },
   {
-    id: 'wildlife', date: '2026-12-27', title: 'The gentle giants',
-    description: 'A day among Australian wildlife, with time to spot kangaroos and koalas.',
-    category: 'wildlife', image: 'wildlife.webp', highlights: ['Kangaroos', 'Koalas', 'A little fresh air'],
+    id: 'wildlife', date: '2026-12-27', title: 'A day at Moonlit Sanctuary',
+    description: 'Meet Australian wildlife at Moonlit Sanctuary Wildlife Conservation Park, with time to see kangaroos and koalas.',
+    category: 'wildlife', image: 'wildlife.webp', highlights: ['Moonlit Sanctuary', 'Kangaroo watching', 'Koala watching'],
     activities: [
-      { id: 'wildlife-drive', time: 'Morning', title: 'Drive out from Bundoora', destination: 'Wildlife park near Melbourne', category: 'wildlife', bookingStatus: 'pending' },
-      { id: 'wildlife-visit', time: 'Late morning', title: 'Meet native wildlife', description: 'The exact park is to be confirmed.', destination: 'Wildlife park near Melbourne', category: 'wildlife', bookingStatus: 'pending' },
+      { id: 'wildlife-drive', time: 'Morning', title: 'Drive to the sanctuary', destination: 'Moonlit Sanctuary, Pearcedale', category: 'wildlife', bookingStatus: 'pending' },
+      { id: 'wildlife-visit', time: 'Daytime', title: 'Watch kangaroos and koalas', description: 'Explore the sanctuary and check the keeper talk schedule before your visit.', destination: 'Moonlit Sanctuary Wildlife Conservation Park', category: 'wildlife', bookingStatus: 'booking-required', bookingUrl: 'https://moonlitsanctuary.com.au/', officialUrl: 'https://moonlitsanctuary.com.au/' },
       { id: 'wildlife-return', time: 'Afternoon', title: 'Return to Bundoora', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
-    ], transport: 'Car · allow roughly 1-2 hours each way depending on park', mapWaypoints: ['Wildlife park near Melbourne'], budget: { attractions: { min: 100, max: 200 }, dining: { min: 0, max: 0 }, transportation: { min: 0, max: 80 }, optional: { min: 0, max: 40 } },
-    travelNote: 'Park not yet specified in the supplied overview; confirm venue, opening times and animal experiences before booking.',
+    ], transport: 'Car', mapWaypoints: ['Moonlit Sanctuary Wildlife Conservation Park, Pearcedale'],
+    travelNote: 'Check the sanctuary’s opening hours and keeper talk schedule before setting off.',
   },
   {
     id: 'eureka', date: '2026-12-28', title: 'Above the city, beyond the ordinary',
@@ -44,7 +42,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'eureka-cbd', time: 'Late morning', title: 'Explore the city centre', destination: 'Melbourne CBD', category: 'city', bookingStatus: 'free' },
       { id: 'eureka-skydeck', time: 'Late afternoon', title: 'Melbourne Skydeck', destination: 'Melbourne Skydeck, Southbank', category: 'city', bookingStatus: 'booking-required', bookingUrl: 'https://www.melbourneskydeck.com.au/', officialUrl: 'https://www.melbourneskydeck.com.au/' },
       { id: 'eureka-dinner', time: 'Evening', title: 'Dinner at Eureka 89', destination: 'Eureka 89, Southbank', category: 'dining', bookingStatus: 'booking-required', bookingUrl: 'https://www.eureka89.com.au/', officialUrl: 'https://www.eureka89.com.au/' },
-    ], transport: 'Public transport or car', mapWaypoints: ['Melbourne CBD', 'Melbourne Skydeck', 'Eureka 89'], budget: { attractions: { min: 150, max: 280 }, dining: { min: 230, max: 500 }, transportation: { min: 0, max: 80 }, optional: { min: 0, max: 40 } },
+    ], transport: 'Public transport or car', mapWaypoints: ['Melbourne CBD', 'Melbourne Skydeck', 'Eureka 89'],
     travelNote: 'A dinner reservation and Skydeck tickets are recommended. Restaurant dress code and menu details should be checked at booking.',
   },
   {
@@ -55,7 +53,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'market-qvm', time: 'Morning', title: 'Queen Victoria Market', destination: 'Queen Victoria Market', category: 'shopping', bookingStatus: 'free', officialUrl: 'https://qvm.com.au/' },
       { id: 'market-lunch', time: 'Lunch', title: 'Market lunch & a wander', destination: 'Queen Victoria Market', category: 'dining', bookingStatus: 'optional' },
       { id: 'market-shopping', time: 'Afternoon', title: 'Continue exploring the city', destination: 'Melbourne CBD', category: 'shopping', bookingStatus: 'optional' },
-    ], transport: 'Public transport or car', mapWaypoints: ['Queen Victoria Market', 'Melbourne CBD'], budget: { attractions: { min: 0, max: 0 }, dining: { min: 40, max: 120 }, transportation: { min: 0, max: 40 }, optional: { min: 20, max: 200 } },
+    ], transport: 'Public transport or car', mapWaypoints: ['Queen Victoria Market', 'Melbourne CBD'],
     travelNote: 'Queen Victoria Market trading days can change over the holiday period; check the official calendar before travelling.',
   },
   {
@@ -66,7 +64,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'yarra-drive', time: 'Late morning', title: 'Journey to the Yarra Valley', destination: 'Yarra Valley, Victoria', category: 'city', bookingStatus: 'pending' },
       { id: 'yarra-time', time: 'Afternoon', title: 'Enjoy the valley', description: 'The exact stops are to be decided.', destination: 'Yarra Valley, Victoria', category: 'relaxation', bookingStatus: 'optional' },
       { id: 'yarra-friends', time: 'Evening', title: 'Gather with friends', destination: 'Yarra Valley, Victoria', category: 'dining', bookingStatus: 'pending' },
-    ], transport: 'Car · allow around 1-1.5 hours each way', mapWaypoints: ['Yarra Valley, Victoria'], budget: { attractions: { min: 0, max: 250 }, dining: { min: 120, max: 300 }, transportation: { min: 0, max: 100 }, optional: { min: 40, max: 50 } },
+    ], transport: 'Car · allow around 1-1.5 hours each way', mapWaypoints: ['Yarra Valley, Victoria'],
     travelNote: 'Venue and any winery visits remain unconfirmed. Arrange a designated driver if needed.',
   },
   {
@@ -77,7 +75,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'nye-early', time: 'Early evening', title: 'Arrive in Docklands', destination: 'Docklands, Melbourne', category: 'fireworks', bookingStatus: 'free' },
       { id: 'nye-countdown', time: 'Late evening', title: 'Find a viewing spot', description: 'Follow official event advice for viewing areas and road closures.', destination: 'Docklands, Melbourne', category: 'fireworks', bookingStatus: 'pending' },
       { id: 'nye-fireworks', time: 'Midnight', title: 'Celebrate the new year', destination: 'Docklands, Melbourne', category: 'fireworks', bookingStatus: 'free' },
-    ], transport: 'Public transport · preferred for the city event', mapWaypoints: ['Docklands, Melbourne'], mapMode: 'transit', budget: { attractions: { min: 0, max: 0 }, dining: { min: 0, max: 80 }, transportation: { min: 20, max: 60 }, optional: { min: 20, max: 80 } },
+    ], transport: 'Public transport · preferred for the city event', mapWaypoints: ['Docklands, Melbourne'], mapMode: 'transit',
     travelNote: 'Event arrangements, viewing zones and transport timetables may be announced closer to the date. Keep plans flexible.',
   },
   {
@@ -87,7 +85,7 @@ export const itinerary: ItineraryDay[] = [
     activities: [
       { id: 'aquarium-morning', time: 'Late morning', title: 'Take it easy', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
       { id: 'aquarium-visit', time: 'Afternoon', title: 'SEA LIFE Melbourne Aquarium', destination: 'SEA LIFE Melbourne Aquarium', category: 'aquarium', bookingStatus: 'booking-required', bookingUrl: 'https://www.visitsealife.com/melbourne/', officialUrl: 'https://www.visitsealife.com/melbourne/' },
-    ], transport: 'Public transport or car', mapWaypoints: ['SEA LIFE Melbourne Aquarium'], budget: { attractions: { min: 130, max: 240 }, dining: { min: 0, max: 0 }, transportation: { min: 0, max: 60 }, optional: { min: 0, max: 60 } },
+    ], transport: 'Public transport or car', mapWaypoints: ['SEA LIFE Melbourne Aquarium'],
     travelNote: 'Check New Year’s Day opening hours and book timed admission if required.',
   },
   {
@@ -98,7 +96,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'beach-brighton', time: 'Morning', title: 'Brighton Beach', destination: 'Brighton Beach, Melbourne', category: 'coast', bookingStatus: 'free' },
       { id: 'beach-stkilda', time: 'Afternoon', title: 'St Kilda by the bay', destination: 'St Kilda, Melbourne', category: 'coast', bookingStatus: 'free' },
       { id: 'beach-penguins', time: 'Twilight', title: 'Look for the St Kilda penguins', description: 'Observe respectfully from public areas and follow local wildlife guidance.', destination: 'St Kilda Pier, Melbourne', category: 'wildlife', bookingStatus: 'free' },
-    ], transport: 'Public transport or car', mapWaypoints: ['Brighton Beach', 'St Kilda Pier'], budget: { attractions: { min: 0, max: 0 }, dining: { min: 30, max: 120 }, transportation: { min: 0, max: 60 }, optional: { min: 30, max: 100 } },
+    ], transport: 'Public transport or car', mapWaypoints: ['Brighton Beach', 'St Kilda Pier'],
     travelNote: 'Penguin sightings are wildlife encounters and are never guaranteed. Follow current access and conservation guidance.',
   },
   {
@@ -109,7 +107,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'friends-rest', time: 'Morning', title: 'A slow start', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
       { id: 'friends-gathering', time: 'Afternoon', title: 'Catch up with friends', destination: 'Melbourne', category: 'dining', bookingStatus: 'pending' },
       { id: 'friends-evening', time: 'Evening', title: 'Keep the evening open', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
-    ], transport: 'Flexible', mapWaypoints: [], budget: { attractions: { min: 0, max: 0 }, dining: { min: 40, max: 260 }, transportation: { min: 0, max: 60 }, optional: { min: 0, max: 40 } },
+    ], transport: 'Flexible', mapWaypoints: [],
   },
   {
     id: 'puffing-billy', date: '2027-01-04', title: 'Into the green, by steam',
@@ -119,7 +117,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'billy-drive', time: 'Morning', title: 'Head to the Dandenong Ranges', destination: 'Belgrave, Victoria', category: 'railway', bookingStatus: 'pending' },
       { id: 'billy-railway', time: 'Late morning', title: 'Puffing Billy Railway', destination: 'Puffing Billy Railway, Belgrave', category: 'railway', bookingStatus: 'booking-required', bookingUrl: 'https://puffingbillyrailway.org.au/', officialUrl: 'https://puffingbillyrailway.org.au/' },
       { id: 'billy-emerald', time: 'Afternoon', title: 'Emerald Lake Park', destination: 'Emerald Lake Park, Emerald', category: 'relaxation', bookingStatus: 'free', officialUrl: 'https://www.emeraldlakepark.com.au/' },
-    ], transport: 'Car · allow around 1-1.5 hours each way', mapWaypoints: ['Puffing Billy Railway, Belgrave', 'Emerald Lake Park, Emerald'], budget: { attractions: { min: 180, max: 400 }, dining: { min: 0, max: 60 }, transportation: { min: 0, max: 40 }, optional: { min: 0, max: 20 } },
+    ], transport: 'Car · allow around 1-1.5 hours each way', mapWaypoints: ['Puffing Billy Railway, Belgrave', 'Emerald Lake Park, Emerald'],
     travelNote: 'Train tickets can sell out; confirm route, departure time and arrival buffer before booking.',
   },
   {
@@ -129,7 +127,7 @@ export const itinerary: ItineraryDay[] = [
     activities: [
       { id: 'scienceworks-visit', time: 'Late morning', title: 'Scienceworks', destination: 'Scienceworks, Spotswood', category: 'science', bookingStatus: 'pending', officialUrl: 'https://museumsvictoria.com.au/scienceworks/' },
       { id: 'scienceworks-dinner', time: 'Evening', title: 'Farewell dinner', destination: 'Melbourne', category: 'dining', bookingStatus: 'pending' },
-    ], transport: 'Car or public transport', mapWaypoints: ['Scienceworks, Spotswood', 'Melbourne'], budget: { attractions: { min: 80, max: 180 }, dining: { min: 100, max: 280 }, transportation: { min: 0, max: 60 }, optional: { min: 0, max: 40 } },
+    ], transport: 'Car or public transport', mapWaypoints: ['Scienceworks, Spotswood', 'Melbourne'],
     travelNote: 'Confirm museum hours, any ticketed exhibitions and the dinner venue.',
   },
   {
@@ -137,9 +135,10 @@ export const itinerary: ItineraryDay[] = [
     description: 'Pack the last few memories and make the journey back to Auckland.',
     category: 'departure', highlights: ['Check out', 'Melbourne Airport', 'Homeward bound'],
     activities: [
-      { id: 'departure-pack', time: 'Morning', title: 'Pack & check out', destination: 'Bundoora, Victoria', category: 'departure', bookingStatus: 'pending' },
-      { id: 'departure-airport', time: 'Allow a generous buffer', title: 'Travel to Melbourne Airport', destination: 'Melbourne Airport', category: 'departure', bookingStatus: 'pending' },
-    ], transport: 'Airport transfer', mapWaypoints: [], mapEnd: 'Melbourne Airport', budget: { attractions: { min: 0, max: 0 }, dining: { min: 0, max: 0 }, transportation: { min: 0, max: 180 }, optional: { min: 0, max: 0 } },
-    travelNote: 'Flight details and references are intentionally not published. Allow extra time for holiday traffic.',
+      { id: 'departure-pack', time: 'Evening', title: 'Pack & check out', destination: 'Bundoora, Victoria', category: 'departure', bookingStatus: 'pending' },
+      { id: 'departure-airport', time: 'Before departure', title: 'Travel to Melbourne Airport', destination: 'Melbourne Airport', category: 'departure', bookingStatus: 'pending' },
+      { id: 'departure-flight', time: '11:50pm', title: 'Depart Melbourne', destination: 'Melbourne Airport', category: 'departure', bookingStatus: 'confirmed' },
+    ], transport: 'Airport transfer', mapWaypoints: [], mapEnd: 'Melbourne Airport',
+    travelNote: 'Allow extra time for holiday traffic and airport check-in.',
   },
 ]

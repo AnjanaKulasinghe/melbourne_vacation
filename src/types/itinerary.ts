@@ -7,14 +7,11 @@ export type Activity = {
   description?: string
   destination: string
   category: DayCategory
-  costMin?: number
-  costMax?: number
   bookingStatus: BookingStatus
   bookingUrl?: string
   officialUrl?: string
   optional?: boolean
 }
-export type CostRange = { min: number; max: number }
 export type ItineraryDay = {
   id: string
   date: string
@@ -29,6 +26,5 @@ export type ItineraryDay = {
   mapWaypoints: string[]
   mapEnd?: string
   mapMode?: 'driving' | 'transit'
-  budget: { attractions: CostRange; dining: CostRange; transportation: CostRange; optional: CostRange }
   privateNotes?: string
 }

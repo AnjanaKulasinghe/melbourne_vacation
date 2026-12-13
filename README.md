@@ -26,16 +26,15 @@ The Pages workflow runs on every push to `main` and can also be started manually
 
 ## Updating the holiday
 
-Edit `src/data/itinerary.ts` for dates, titles, descriptions, stops, suggested times, links, statuses, costs, notes and waypoints. Edit `src/data/tripConfig.ts` for the date range, home base, traveller count, timezone or currency. Day numbers and weekdays are derived from each date; moving a day or activity requires no UI changes.
+Edit `src/data/itinerary.ts` for dates, titles, descriptions, stops, suggested times, links, statuses, notes and waypoints. Edit `src/data/tripConfig.ts` for the date range, arrival and departure times, home base, traveller count or timezone. Day numbers and weekdays are derived from each date; moving a day or activity requires no UI changes.
 
 - To swap days, move their objects in the `itinerary` array; the display order follows the array and the date shown follows each object's `date`.
 - To update a booking, set the activity's `bookingStatus` to `confirmed`, `booking-required`, `pending`, `optional` or `free`. Only use `confirmed` after it is actually booked.
 - To add an attraction, add an activity with a stable unique `id`, destination and category; add its destination to `mapWaypoints` for directions.
 - Put replacement images in `public/images/` and set a day's `image` to its filename. The current destination illustrations were generated for this journal and are labeled as illustrative on the site.
-- Update the daily `budget` ranges for attractions, dining, transportation and optional spending to revise the trip estimate; the summary recalculates automatically.
 - Google Maps directions are generated from the home base and itinerary waypoints. The New Year's Eve plan uses public transport, and departure ends at Melbourne Airport.
 
-The detailed activity times, venue for the wildlife park, some gathering venues and cost ranges are provisional because the supplied brief only included the overview. Review these before making reservations. Keep home addresses, flight references, children's names and contact details out of this public site.
+Some activity times and gathering venues remain flexible. Check current opening hours before making reservations. Keep home addresses, flight references, children's names and contact details out of this public site.
 
 ## Custom domain
 

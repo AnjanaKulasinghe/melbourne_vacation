@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, CalendarDays, CarFront, Check, ChevronDown, ChevronUp, Clock3, Copy, ExternalLink, MapPin, Moon, Sparkles, Sun, WalletCards, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, CalendarDays, CarFront, Check, ChevronDown, ChevronUp, Clock3, Copy, ExternalLink, MapPin, Moon, Sparkles, Sun, X } from 'lucide-react'
 import { itinerary } from './data/itinerary'
 import { tripConfig } from './data/tripConfig'
-import type { BookingStatus, CostRange, ItineraryDay } from './types/itinerary'
-import { dayBudgetTotal, destinationCount, durationDays, formatCountdown, formatDate, mapsUrl, melbourneDate, money, nightCount, tripEnd, tripStart, weekday } from './utils/itinerary'
+import type { BookingStatus, ItineraryDay } from './types/itinerary'
+import { destinationCount, durationDays, formatCountdown, formatDate, mapsUrl, melbourneDate, nightCount, tripEnd, tripStart, weekday } from './utils/itinerary'
 
 const statusLabel: Record<BookingStatus, string> = {
   confirmed: 'Confirmed', 'booking-required': 'Booking required', pending: 'Pending confirmation', optional: 'Optional', free: 'Free admission',
@@ -98,28 +98,20 @@ function JourneyCard({ day, index, expanded, onToggle, onPhoto }: { day: Itinera
             </div>
           </div>)}
           {day.travelNote && <p className="travel-note"><span>GOOD TO KNOW</span>{day.travelNote}</p>}
-          <div className="card-footer"><span><WalletCards size={14} /> {money(dayBudgetTotal(day).min)} - {money(dayBudgetTotal(day).max)} <small>estimated family spend</small></span>{(day.mapWaypoints.length > 0 || day.mapEnd) && <a href={mapsUrl(day.mapWaypoints, day.mapEnd, day.mapMode)} target="_blank" rel="noreferrer"><CarFront size={15} /> Directions <ArrowUpRight size={13} /></a>}</div>
+          {(day.mapWaypoints.length > 0 || day.mapEnd) && <div className="card-footer"><a href={mapsUrl(day.mapWaypoints, day.mapEnd, day.mapMode)} target="_blank" rel="noreferrer"><CarFront size={15} /> Directions <ArrowUpRight size={13} /></a></div>}
         </div>}
       </div>
     </div>
   </motion.article>
 }
 
-function BudgetSection() {
-  const categories: { key: keyof ItineraryDay['budget']; label: string }[] = [
-    { key: 'attractions', label: 'Attractions & tickets' }, { key: 'dining', label: 'Dining & gatherings' },
-    { key: 'transportation', label: 'Transportation' }, { key: 'optional', label: 'Optional spending' },
-  ]
-  const totals = categories.reduce((result, { key }) => ({ ...result, [key]: itinerary.reduce((sum, day) => ({ min: sum.min + day.budget[key].min, max: sum.max + day.budget[key].max }), { min: 0, max: 0 }) }), {} as Record<keyof ItineraryDay['budget'], CostRange>)
-  const totalMin = categories.reduce((sum, { key }) => sum + totals[key].min, 0)
-  const totalMax = categories.reduce((sum, { key }) => sum + totals[key].max, 0)
+function DetailsSection() {
   const bookings = itinerary.flatMap(day => day.activities)
   const counts = (status: BookingStatus) => bookings.filter(activity => activity.bookingStatus === status).length
   return <section className="details-section" id="details">
     <div className="section-heading"><div><div className="eyebrow"><span /> THE PRACTICAL MAGIC</div><h2>A few useful <em>details.</em></h2></div><p>Plans can shift. Here’s the lovely part: we have time to make this trip our own.</p></div>
     <div className="details-grid">
-      <div className="budget-card"><div className="detail-kicker"><WalletCards size={16} /> FAMILY TRIP ESTIMATE</div><div className="budget-total">{money(totalMin)}<span> - {money(totalMax)}</span></div><p>Estimated total for four · AUD</p><div className="budget-breakdown">{categories.map(({ key, label }) => <div className="budget-line" key={key}><span>{label}</span><span>{money(totals[key].min)} - {money(totals[key].max)}</span></div>)}</div><div className="estimate-note">A broad planning range from provisional day estimates across {durationDays} days. Confirm attraction prices, meals and transport as plans take shape.</div></div>
-      <div className="booking-card"><div className="detail-kicker"><Clock3 size={16} /> THE BOOKING BOARD</div><p className="booking-intro">A gentle nudge for anything that needs a little planning.</p><div className="booking-counts">{(['booking-required', 'pending', 'free', 'optional'] as BookingStatus[]).map(status => <div className="booking-count" key={status}><b>{counts(status)}</b><span className={`status status-${status}`}>{statusLabel[status]}</span></div>)}</div><div className="estimate-note">Everything is still a plan until a reservation is confirmed. No personal booking details are shown here.</div></div>
+      <div className="booking-card"><div className="detail-kicker"><Clock3 size={16} /> THE BOOKING BOARD</div><p className="booking-intro">A gentle nudge for anything that needs a little planning.</p><div className="booking-counts">{(['booking-required', 'pending', 'free', 'optional'] as BookingStatus[]).map(status => <div className="booking-count" key={status}><b>{counts(status)}</b><span className={`status status-${status}`}>{statusLabel[status]}</span></div>)}</div><p className="booking-note">Everything is still a plan until a reservation is confirmed.</p></div>
     </div>
   </section>
 }
@@ -167,7 +159,7 @@ function App() {
           <div className="journey-end"><span>{formatDate(tripConfig.endDate, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</span><i /><strong>Until our next adventure.</strong></div>
         </div>
       </section>
-      <BudgetSection />
+      <DetailsSection />
       <section className="closing-section"><div className="closing-image" /><div className="closing-copy"><div className="eyebrow light"><span /> UNTIL THEN, MELBOURNE</div><h2>Good things<br />are <em>on the way.</em></h2><p>{tripDateRange({ day: 'numeric', month: 'long', year: 'numeric' })}</p><a href="#top">Back to the beginning <ArrowUpRight size={15} /></a></div><div className="closing-caption">YARRA RIVER · MELBOURNE, VICTORIA</div></section>
     </main>
     <footer className="footer"><span>MADE FOR THE MOMENTS BETWEEN.</span><span>{tripConfig.title.toUpperCase()} · {tripSeason}</span><a href="#top">BACK TO TOP ↑</a></footer>
