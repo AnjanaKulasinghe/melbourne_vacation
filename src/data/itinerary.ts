@@ -33,7 +33,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'wildlife-drive', time: 'Morning', title: 'Drive out from Bundoora', destination: 'Wildlife park near Melbourne', category: 'wildlife', bookingStatus: 'pending' },
       { id: 'wildlife-visit', time: 'Late morning', title: 'Meet native wildlife', description: 'The exact park is to be confirmed.', destination: 'Wildlife park near Melbourne', category: 'wildlife', bookingStatus: 'pending' },
       { id: 'wildlife-return', time: 'Afternoon', title: 'Return to Bundoora', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
-    ], transport: 'Car · allow roughly 1–2 hours each way depending on park', mapWaypoints: ['Wildlife park near Melbourne'], budget: { attractions: { min: 100, max: 200 }, dining: { min: 0, max: 0 }, transportation: { min: 0, max: 80 }, optional: { min: 0, max: 40 } },
+    ], transport: 'Car · allow roughly 1-2 hours each way depending on park', mapWaypoints: ['Wildlife park near Melbourne'], budget: { attractions: { min: 100, max: 200 }, dining: { min: 0, max: 0 }, transportation: { min: 0, max: 80 }, optional: { min: 0, max: 40 } },
     travelNote: 'Park not yet specified in the supplied overview; confirm venue, opening times and animal experiences before booking.',
   },
   {
@@ -66,7 +66,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'yarra-drive', time: 'Late morning', title: 'Journey to the Yarra Valley', destination: 'Yarra Valley, Victoria', category: 'city', bookingStatus: 'pending' },
       { id: 'yarra-time', time: 'Afternoon', title: 'Enjoy the valley', description: 'The exact stops are to be decided.', destination: 'Yarra Valley, Victoria', category: 'relaxation', bookingStatus: 'optional' },
       { id: 'yarra-friends', time: 'Evening', title: 'Gather with friends', destination: 'Yarra Valley, Victoria', category: 'dining', bookingStatus: 'pending' },
-    ], transport: 'Car · allow around 1–1.5 hours each way', mapWaypoints: ['Yarra Valley, Victoria'], budget: { attractions: { min: 0, max: 250 }, dining: { min: 120, max: 300 }, transportation: { min: 0, max: 100 }, optional: { min: 40, max: 50 } },
+    ], transport: 'Car · allow around 1-1.5 hours each way', mapWaypoints: ['Yarra Valley, Victoria'], budget: { attractions: { min: 0, max: 250 }, dining: { min: 120, max: 300 }, transportation: { min: 0, max: 100 }, optional: { min: 40, max: 50 } },
     travelNote: 'Venue and any winery visits remain unconfirmed. Arrange a designated driver if needed.',
   },
   {
@@ -119,7 +119,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'billy-drive', time: 'Morning', title: 'Head to the Dandenong Ranges', destination: 'Belgrave, Victoria', category: 'railway', bookingStatus: 'pending' },
       { id: 'billy-railway', time: 'Late morning', title: 'Puffing Billy Railway', destination: 'Puffing Billy Railway, Belgrave', category: 'railway', bookingStatus: 'booking-required', bookingUrl: 'https://puffingbillyrailway.org.au/', officialUrl: 'https://puffingbillyrailway.org.au/' },
       { id: 'billy-emerald', time: 'Afternoon', title: 'Emerald Lake Park', destination: 'Emerald Lake Park, Emerald', category: 'relaxation', bookingStatus: 'free', officialUrl: 'https://www.emeraldlakepark.com.au/' },
-    ], transport: 'Car · allow around 1–1.5 hours each way', mapWaypoints: ['Puffing Billy Railway, Belgrave', 'Emerald Lake Park, Emerald'], budget: { attractions: { min: 180, max: 400 }, dining: { min: 0, max: 60 }, transportation: { min: 0, max: 40 }, optional: { min: 0, max: 20 } },
+    ], transport: 'Car · allow around 1-1.5 hours each way', mapWaypoints: ['Puffing Billy Railway, Belgrave', 'Emerald Lake Park, Emerald'], budget: { attractions: { min: 180, max: 400 }, dining: { min: 0, max: 60 }, transportation: { min: 0, max: 40 }, optional: { min: 0, max: 20 } },
     travelNote: 'Train tickets can sell out; confirm route, departure time and arrival buffer before booking.',
   },
   {

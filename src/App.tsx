@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion, MotionConfig } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, CalendarDays, CarFront, Check, ChevronDown, ChevronUp, Clock3, Copy, ExternalLink, MapPin, Moon, Sun, WalletCards, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, CalendarDays, CarFront, Check, ChevronDown, ChevronUp, Clock3, Copy, ExternalLink, MapPin, Moon, Sparkles, Sun, WalletCards, X } from 'lucide-react'
 import { itinerary } from './data/itinerary'
 import { tripConfig } from './data/tripConfig'
 import type { BookingStatus, CostRange, ItineraryDay } from './types/itinerary'
@@ -14,7 +14,7 @@ const categoryLabel: Record<string, string> = {
   fireworks: 'New Year’s Eve', aquarium: 'Aquarium', coast: 'By the bay', relaxation: 'Slow day', railway: 'Railway', science: 'Discovery', departure: 'Departure',
 }
 const imagePath = (image?: string) => `${import.meta.env.BASE_URL}images/${image || 'melbourne-hero.webp'}`
-const tripDateRange = (options: Intl.DateTimeFormatOptions) => `${formatDate(tripConfig.startDate, options)} — ${formatDate(tripConfig.endDate, options)}`
+const tripDateRange = (options: Intl.DateTimeFormatOptions) => `${formatDate(tripConfig.startDate, options)} - ${formatDate(tripConfig.endDate, options)}`
 const tripSeason = `${tripConfig.startDate.slice(0, 4)}/${tripConfig.endDate.slice(2, 4)}`
 
 function getCurrentDay() {
@@ -55,7 +55,7 @@ function Hero() {
         <div className="countdown"><strong>{remaining > 0 ? `${countdown.days}d ${countdown.hours}h` : `${Math.round(progress)}%`}</strong><span>{phase}</span></div>
       </div>
     </div>
-    <div className="hero-bottom wrap"><span>01 — 13</span><span className="scroll-cue">SCROLL TO WANDER <ArrowDown size={14} /></span><span>AUSTRALIA / VIC</span></div>
+    <div className="hero-bottom wrap"><span>01 - 13</span><span className="scroll-cue">SCROLL TO WANDER <ArrowDown size={14} /></span><span>AUSTRALIA / VIC</span></div>
   </header>
 }
 
@@ -81,6 +81,7 @@ function JourneyCard({ day, index, expanded, onToggle, onPhoto }: { day: Itinera
     <div className="day-card">
       <div className="card-image-wrap" role={hasImage ? 'button' : undefined} tabIndex={hasImage ? 0 : undefined} onClick={() => hasImage && onPhoto(image)} onKeyDown={event => { if (hasImage && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onPhoto(image) } }} aria-label={hasImage ? `View larger photograph for ${day.title}` : undefined}>
         <img src={image} alt={day.image ? `${day.title} in Victoria` : 'Melbourne city and the Yarra River at sunset'} loading="lazy" />
+        {day.category === 'fireworks' && <div className="fireworks-art" aria-hidden="true"><Sparkles className="sparkle-one" /><Sparkles className="sparkle-two" /></div>}
         <span className="image-index">MELBOURNE JOURNAL&nbsp; / &nbsp;{String(index + 1).padStart(2, '0')}</span>
         <span className="category-pill">{categoryLabel[day.category]}</span>
       </div>
@@ -97,7 +98,7 @@ function JourneyCard({ day, index, expanded, onToggle, onPhoto }: { day: Itinera
             </div>
           </div>)}
           {day.travelNote && <p className="travel-note"><span>GOOD TO KNOW</span>{day.travelNote}</p>}
-          <div className="card-footer"><span><WalletCards size={14} /> {money(dayBudgetTotal(day).min)}–{money(dayBudgetTotal(day).max)} <small>estimated family spend</small></span>{(day.mapWaypoints.length > 0 || day.mapEnd) && <a href={mapsUrl(day.mapWaypoints, day.mapEnd, day.mapMode)} target="_blank" rel="noreferrer"><CarFront size={15} /> Directions <ArrowUpRight size={13} /></a>}</div>
+          <div className="card-footer"><span><WalletCards size={14} /> {money(dayBudgetTotal(day).min)} - {money(dayBudgetTotal(day).max)} <small>estimated family spend</small></span>{(day.mapWaypoints.length > 0 || day.mapEnd) && <a href={mapsUrl(day.mapWaypoints, day.mapEnd, day.mapMode)} target="_blank" rel="noreferrer"><CarFront size={15} /> Directions <ArrowUpRight size={13} /></a>}</div>
         </div>}
       </div>
     </div>
@@ -117,7 +118,7 @@ function BudgetSection() {
   return <section className="details-section" id="details">
     <div className="section-heading"><div><div className="eyebrow"><span /> THE PRACTICAL MAGIC</div><h2>A few useful <em>details.</em></h2></div><p>Plans can shift. Here’s the lovely part: we have time to make this trip our own.</p></div>
     <div className="details-grid">
-      <div className="budget-card"><div className="detail-kicker"><WalletCards size={16} /> FAMILY TRIP ESTIMATE</div><div className="budget-total">{money(totalMin)}<span> — {money(totalMax)}</span></div><p>Estimated total for four · AUD</p><div className="budget-breakdown">{categories.map(({ key, label }) => <div className="budget-line" key={key}><span>{label}</span><span>{money(totals[key].min)}–{money(totals[key].max)}</span></div>)}</div><div className="estimate-note">A broad planning range from provisional day estimates across {durationDays} days. Confirm attraction prices, meals and transport as plans take shape.</div></div>
+      <div className="budget-card"><div className="detail-kicker"><WalletCards size={16} /> FAMILY TRIP ESTIMATE</div><div className="budget-total">{money(totalMin)}<span> - {money(totalMax)}</span></div><p>Estimated total for four · AUD</p><div className="budget-breakdown">{categories.map(({ key, label }) => <div className="budget-line" key={key}><span>{label}</span><span>{money(totals[key].min)} - {money(totals[key].max)}</span></div>)}</div><div className="estimate-note">A broad planning range from provisional day estimates across {durationDays} days. Confirm attraction prices, meals and transport as plans take shape.</div></div>
       <div className="booking-card"><div className="detail-kicker"><Clock3 size={16} /> THE BOOKING BOARD</div><p className="booking-intro">A gentle nudge for anything that needs a little planning.</p><div className="booking-counts">{(['booking-required', 'pending', 'free', 'optional'] as BookingStatus[]).map(status => <div className="booking-count" key={status}><b>{counts(status)}</b><span className={`status status-${status}`}>{statusLabel[status]}</span></div>)}</div><div className="estimate-note">Everything is still a plan until a reservation is confirmed. No personal booking details are shown here.</div></div>
     </div>
   </section>
@@ -130,7 +131,7 @@ function App() {
   const [selected, setSelected] = useState<string>()
   const [currentDay] = useState(getCurrentDay)
   const [toast, setToast] = useState('')
-  useEffect(() => { document.title = `${tripConfig.title} — ${tripSeason}` }, [])
+  useEffect(() => { document.title = `${tripConfig.title} - ${tripSeason}` }, [])
   const allExpanded = expanded.size === itinerary.length
   const todayIndex = useMemo(() => itinerary.findIndex(day => day.id === currentDay), [currentDay])
   useEffect(() => {
