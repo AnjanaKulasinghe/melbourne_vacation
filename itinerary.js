@@ -1,6 +1,4 @@
-import type { ItineraryDay } from '../types/itinerary'
-
-export const itinerary: ItineraryDay[] = [
+window.itinerary = [
   {
     id: 'arrival', date: '2026-12-25', title: 'A Christmas arrival',
     description: 'Land at Melbourne Airport at 10:50pm, then make your way to the family home base.',
@@ -142,3 +140,4 @@ export const itinerary: ItineraryDay[] = [
     travelNote: 'Allow extra time for holiday traffic and airport check-in.',
   },
 ]
+;
