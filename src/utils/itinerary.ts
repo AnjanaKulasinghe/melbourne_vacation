@@ -2,8 +2,15 @@ import { itinerary } from '../data/itinerary'
 import { tripConfig } from '../data/tripConfig'
 import type { CostRange, ItineraryDay } from '../types/itinerary'
 
-export const tripStart = new Date(`${tripConfig.startDate}T00:00:00+11:00`)
-export const tripEnd = new Date(`${tripConfig.endDate}T23:59:59+11:00`)
+const atTripTimezone = (date: string, time: string) => {
+  const probe = new Date(`${date}T12:00:00Z`)
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: tripConfig.timezone, timeZoneName: 'shortOffset' }).formatToParts(probe).find(part => part.type === 'timeZoneName')?.value || 'GMT'
+  const match = offset.match(/GMT([+-]\d{1,2})(?::(\d{2}))?/)
+  const zoneOffset = match ? `${match[1].padStart(3, '0')}:${match[2] || '00'}` : 'Z'
+  return new Date(`${date}T${time}:00${zoneOffset}`)
+}
+export const tripStart = atTripTimezone(tripConfig.startDate, '00:00')
+export const tripEnd = atTripTimezone(tripConfig.endDate, '23:59:59')
 export const dayDate = (date: string) => new Date(`${date}T12:00:00`)
 export const weekday = (date: string) => new Intl.DateTimeFormat('en-AU', { weekday: 'long', timeZone: tripConfig.timezone }).format(dayDate(date))
 export const formatDate = (date: string, options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('en-AU', { ...options, timeZone: tripConfig.timezone }).format(dayDate(date))

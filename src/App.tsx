@@ -4,16 +4,18 @@ import { ArrowDown, ArrowDownRight, ArrowUpRight, CalendarDays, CarFront, Check,
 import { itinerary } from './data/itinerary'
 import { tripConfig } from './data/tripConfig'
 import type { BookingStatus, CostRange, ItineraryDay } from './types/itinerary'
-import { dayBudgetTotal, destinationCount, durationDays, formatCountdown, formatDate, mapsUrl, melbourneDate, money, nightCount, weekday } from './utils/itinerary'
+import { dayBudgetTotal, destinationCount, durationDays, formatCountdown, formatDate, mapsUrl, melbourneDate, money, nightCount, tripEnd, tripStart, weekday } from './utils/itinerary'
 
 const statusLabel: Record<BookingStatus, string> = {
-  confirmed: 'Confirmed', 'booking-required': 'Booking required', pending: 'Pending', optional: 'Optional', free: 'Free',
+  confirmed: 'Confirmed', 'booking-required': 'Booking required', pending: 'Pending confirmation', optional: 'Optional', free: 'Free admission',
 }
 const categoryLabel: Record<string, string> = {
   arrival: 'Arrival', celebration: 'Celebration', wildlife: 'Wildlife', city: 'City day', shopping: 'Shopping', dining: 'Dining',
   fireworks: 'New Year’s Eve', aquarium: 'Aquarium', coast: 'By the bay', relaxation: 'Slow day', railway: 'Railway', science: 'Discovery', departure: 'Departure',
 }
 const imagePath = (image?: string) => `${import.meta.env.BASE_URL}images/${image || 'melbourne-hero.webp'}`
+const tripDateRange = (options: Intl.DateTimeFormatOptions) => `${formatDate(tripConfig.startDate, options)} — ${formatDate(tripConfig.endDate, options)}`
+const tripSeason = `${tripConfig.startDate.slice(0, 4)}/${tripConfig.endDate.slice(2, 4)}`
 
 function getCurrentDay() {
   const today = melbourneDate()
@@ -22,28 +24,29 @@ function getCurrentDay() {
 
 function Hero() {
   const [now, setNow] = useState(new Date())
+  const titleWords = tripConfig.title.trim().split(/\s+/)
+  const titleAccent = titleWords.pop()
+  const titleLead = titleWords.join(' ')
   useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 60_000); return () => clearInterval(timer) }, [])
-  const start = new Date(`${tripConfig.startDate}T00:00:00+11:00`)
-  const end = new Date(`${tripConfig.endDate}T23:59:59+11:00`)
-  const remaining = start.getTime() - now.getTime()
-  const elapsed = now.getTime() - start.getTime()
+  const remaining = tripStart.getTime() - now.getTime()
+  const elapsed = now.getTime() - tripStart.getTime()
   const countdown = formatCountdown(remaining)
-  const progress = Math.max(0, Math.min(100, elapsed / (end.getTime() - start.getTime()) * 100))
-  const phase = now < start ? 'until we set off' : now <= end ? 'of our adventure' : 'since we said goodbye'
+  const progress = Math.max(0, Math.min(100, elapsed / (tripEnd.getTime() - tripStart.getTime()) * 100))
+  const phase = now < tripStart ? 'until we set off' : now <= tripEnd ? 'of our adventure' : 'since we said goodbye'
   return <header className="hero" id="top">
     <div className="hero-image" />
     <div className="hero-grain" />
     <nav className="topbar wrap" aria-label="Main navigation">
-      <a className="wordmark" href="#top" aria-label="Our Melbourne Adventure home"><span className="wordmark-mark">M</span><span>THE SUMMER JOURNAL<small>MELBOURNE · 2026/27</small></span></a>
+      <a className="wordmark" href="#top" aria-label={`${tripConfig.title} home`}><span className="wordmark-mark">M</span><span>THE SUMMER JOURNAL<small>MELBOURNE · {tripSeason}</small></span></a>
       <div className="navlinks"><a href="#journey">The journey</a><a href="#details">The details</a></div>
-      <a className="nav-date" href="#journey"><CalendarDays size={15} /> 25 Dec — 6 Jan</a>
+      <a className="nav-date" href="#journey"><CalendarDays size={15} /> {tripDateRange({ day: 'numeric', month: 'short' })}</a>
     </nav>
     <div className="hero-copy wrap">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }}>
         <div className="eyebrow light"><span /> A FAMILY HOLIDAY · VICTORIA, AUSTRALIA</div>
-        <h1>Our Melbourne<br /><em>Adventure</em></h1>
+        <h1>{titleLead}<br /><em>{titleAccent}</em></h1>
         <p className="hero-subtitle">{tripConfig.subtitle}</p>
-        <p className="hero-date">25 December 2026 <span>—</span> 6 January 2027</p>
+        <p className="hero-date">{tripDateRange({ day: 'numeric', month: 'long', year: 'numeric' })}</p>
         <a className="hero-cta" href="#journey">Explore the journey <ArrowDownRight size={17} /></a>
       </motion.div>
       <div className="hero-stats" aria-label="Trip overview">
@@ -127,6 +130,7 @@ function App() {
   const [selected, setSelected] = useState<string>()
   const [currentDay] = useState(getCurrentDay)
   const [toast, setToast] = useState('')
+  useEffect(() => { document.title = `${tripConfig.title} — ${tripSeason}` }, [])
   const allExpanded = expanded.size === itinerary.length
   const todayIndex = useMemo(() => itinerary.findIndex(day => day.id === currentDay), [currentDay])
   useEffect(() => {
@@ -151,7 +155,7 @@ function App() {
     <main>
       <section id="journey" className="journey-section">
         <div className="journey-intro wrap">
-          <div><div className="eyebrow"><span /> THE SUMMER, DAY BY DAY</div><h2>Thirteen days.<br /><em>A lifetime of stories.</em></h2></div>
+          <div><div className="eyebrow"><span /> THE SUMMER, DAY BY DAY</div><h2>{durationDays} days.<br /><em>A lifetime of stories.</em></h2></div>
           <p>From city lights to fern-filled forests, the best parts of a family holiday are the moments we share along the way.</p>
         </div>
         <div className="journey-sticky"><DateRail selected={selected} onSelect={setSelected} /><TopControls onTheme={() => setDark(value => !value)} dark={dark} onExpand={expandAll} expanded={allExpanded} onShare={handleShare} onPrint={() => window.print()} currentDay={currentDay} /></div>
@@ -159,13 +163,13 @@ function App() {
           <div className="route-line" aria-hidden="true"><span /></div>
           <div className="journey-label">{todayIndex >= 0 ? 'RIGHT HERE, RIGHT NOW' : 'OUR ROUTE THROUGH THE CITY & BEYOND'}<span>{todayIndex >= 0 ? `DAY ${todayIndex + 1} OF ${durationDays}` : `${durationDays} DAYS · ${tripConfig.travellers} TRAVELLERS`}</span></div>
           {itinerary.map((day, index) => <JourneyCard key={day.id} day={day} index={index} expanded={expanded.has(day.id)} onToggle={() => toggleDay(day.id)} onPhoto={setPhoto} />)}
-          <div className="journey-end"><span>06 JANUARY 2027</span><i /><strong>Until our next adventure.</strong></div>
+          <div className="journey-end"><span>{formatDate(tripConfig.endDate, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</span><i /><strong>Until our next adventure.</strong></div>
         </div>
       </section>
       <BudgetSection />
-      <section className="closing-section"><div className="closing-image" /><div className="closing-copy"><div className="eyebrow light"><span /> UNTIL THEN, MELBOURNE</div><h2>Good things<br />are <em>on the way.</em></h2><p>25 December 2026 — 6 January 2027</p><a href="#top">Back to the beginning <ArrowUpRight size={15} /></a></div><div className="closing-caption">YARRA RIVER · MELBOURNE, VICTORIA</div></section>
+      <section className="closing-section"><div className="closing-image" /><div className="closing-copy"><div className="eyebrow light"><span /> UNTIL THEN, MELBOURNE</div><h2>Good things<br />are <em>on the way.</em></h2><p>{tripDateRange({ day: 'numeric', month: 'long', year: 'numeric' })}</p><a href="#top">Back to the beginning <ArrowUpRight size={15} /></a></div><div className="closing-caption">YARRA RIVER · MELBOURNE, VICTORIA</div></section>
     </main>
-    <footer className="footer"><span>MADE FOR THE MOMENTS BETWEEN.</span><span>OUR MELBOURNE ADVENTURE · 2026/27</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer className="footer"><span>MADE FOR THE MOMENTS BETWEEN.</span><span>{tripConfig.title.toUpperCase()} · {tripSeason}</span><a href="#top">BACK TO TOP ↑</a></footer>
     <p className="site-note">*Stops count is derived from named itinerary destinations. Photography includes AI-generated illustrations created for this journal; illustrative imagery does not guarantee the exact venue or conditions.</p>
     {photo && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" onClick={() => setPhoto(undefined)}><button aria-label="Close photograph" onClick={() => setPhoto(undefined)}><X /></button><img src={photo} alt="Melbourne holiday destination" onClick={event => event.stopPropagation()} /></div>}
     {toast && <div className="toast" role="status"><Check size={15} />{toast}</div>}

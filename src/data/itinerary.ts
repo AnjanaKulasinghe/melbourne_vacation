@@ -82,7 +82,7 @@ export const itinerary: ItineraryDay[] = [
   },
   {
     id: 'aquarium', date: '2027-01-01', title: 'A slower start to the new year',
-    description: 'Ease into 2027 with an underwater visit at SEA LIFE Melbourne Aquarium.',
+    description: 'Ease into the new year with an underwater visit at SEA LIFE Melbourne Aquarium.',
     category: 'aquarium', image: 'aquarium.webp', highlights: ['A gentle New Year’s Day', 'SEA LIFE Melbourne', 'Underwater worlds'],
     activities: [
       { id: 'aquarium-morning', time: 'Late morning', title: 'Take it easy', destination: 'Bundoora, Victoria', category: 'relaxation', bookingStatus: 'free' },
