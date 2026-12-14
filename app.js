@@ -3,24 +3,24 @@
     title: 'Our Melbourne Adventure',
     subtitle: 'Summer memories. Family moments. Unforgettable experiences.',
     startDate: '2026-12-25',
-    startTime: '22:50',
     endDate: '2027-01-06',
-    endTime: '23:50',
     travellers: 4,
+    adults: 2,
+    children: 2,
     homeBase: 'Bundoora, Victoria, Australia',
     timezone: 'Australia/Melbourne',
   }
   const days = window.itinerary || []
   const root = document.querySelector('#root')
-  const openDays = new Set(['arrival', 'eureka'])
+  const openDays = new Set(['arrival', 'open-day'])
   const categories = {
-    arrival: 'Arrival', celebration: 'Celebration', wildlife: 'Wildlife', city: 'City day',
+    arrival: 'Arrival and travel', celebration: 'Family and celebrations', wildlife: 'Wildlife and island', city: 'City exploration',
     shopping: 'Shopping', dining: 'Dining', fireworks: 'New Year’s Eve', aquarium: 'Aquarium',
-    coast: 'By the bay', relaxation: 'Slow day', railway: 'Railway', science: 'Discovery', departure: 'Departure',
+    coast: 'Beach and wildlife', relaxation: 'Relaxation', railway: 'Nature and railway', science: 'Education and family', departure: 'Departure',
   }
   const statuses = {
-    confirmed: 'Confirmed', 'booking-required': 'Booking required', pending: 'Pending confirmation',
-    optional: 'Optional', free: 'Free admission',
+    planned: 'Planned', 'booking-required': 'Booking required', 'awaiting-confirmation': 'Awaiting confirmation',
+    optional: 'Optional', flexible: 'Flexible', confirmed: 'Confirmed', free: 'Free admission',
   }
   const iconPaths = {
     down: '<path d="m6 9 6 6 6-6"/>',
@@ -33,42 +33,53 @@
     moon: '<path d="M20.8 13A8.8 8.8 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/>',
     close: '<path d="m18 6-12 12M6 6l12 12"/>',
     sparkle: '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1 1-2.5Z"/>',
+    bed: '<path d="M2 4v16M22 4v16M2 12h20M2 8h7a4 4 0 0 1 4 4m0 0V8h4a5 5 0 0 1 5 5"/>',
+    wallet: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-5 5h2"/>',
   }
   const icon = (name, size = 15, extra = '') => `<svg class="${extra}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
   const dateAtNoon = date => new Date(`${date}T12:00:00Z`)
   const formatDate = (date, options = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat('en-AU', { ...options, timeZone: trip.timezone }).format(dateAtNoon(date))
   const weekday = date => new Intl.DateTimeFormat('en-AU', { weekday: 'long', timeZone: trip.timezone }).format(dateAtNoon(date))
-  const localFlightTime = (date, time) => new Date(`${date}T${time}:00+11:00`)
-  const tripStart = localFlightTime(trip.startDate, trip.startTime)
-  const tripEnd = localFlightTime(trip.endDate, trip.endTime)
+  const localCalendarTime = (date, time) => new Date(`${date}T${time}:00+11:00`)
+  const tripStart = localCalendarTime(trip.startDate, '00:00')
+  const tripEnd = localCalendarTime(trip.endDate, '23:59')
   const dayCount = Math.round((dateAtNoon(trip.endDate) - dateAtNoon(trip.startDate)) / 86400000) + 1
   const nightCount = dayCount - 1
   const season = `${trip.startDate.slice(0, 4)}/${trip.endDate.slice(2, 4)}`
   const dateRange = options => `${formatDate(trip.startDate, options)} - ${formatDate(trip.endDate, options)}`
-  const uniqueStops = new Set(days.flatMap(day => day.activities.map(activity => activity.destination).filter(place => !['Melbourne', 'Bundoora, Victoria', 'Melbourne CBD'].includes(place))))
+  const uniqueStops = new Set(days.flatMap(day => [...day.activities, ...(day.optionalActivities || [])].map(activity => activity.destination).filter(place => !['Melbourne', 'Bundoora, Victoria', 'Melbourne CBD'].includes(place))))
   const mapLink = (day) => {
-    const places = [trip.homeBase, ...(day.mapWaypoints || []), day.mapEnd || trip.homeBase]
+    const places = [day.mapStart || trip.homeBase, ...(day.mapWaypoints || []), day.mapEnd || day.mapStart || trip.homeBase]
     const params = new URLSearchParams({ api: '1', origin: places[0], destination: places[places.length - 1], travelmode: day.mapMode || 'driving' })
     if (places.length > 2) params.set('waypoints', places.slice(1, -1).join('|'))
     return `https://www.google.com/maps/dir/?${params}`
   }
+  const money = amount => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', currencyDisplay: 'code', maximumFractionDigits: 0 }).format(amount)
+  const costText = cost => cost.min === cost.max ? money(cost.min) : `${money(cost.min)} to ${money(cost.max)}`
   const activityHtml = activity => `<div class="activity">
     <div class="activity-time">${escapeHtml(activity.time)}</div>
     <div class="activity-line"><span></span></div>
     <div class="activity-main">
-      <div class="activity-title">${escapeHtml(activity.title)}${activity.optional ? '<em>Optional</em>' : ''}</div>
+      <div class="activity-title">${escapeHtml(activity.title)}</div>
       ${activity.description ? `<p>${escapeHtml(activity.description)}</p>` : ''}
-      <div class="activity-meta"><span>${icon('pin', 12)}${escapeHtml(activity.destination)}</span><span class="status status-${escapeHtml(activity.bookingStatus)}">${statuses[activity.bookingStatus]}</span></div>
+      <div class="activity-meta"><span>${icon('pin', 12)}${escapeHtml(activity.destination)}</span><span class="status status-${escapeHtml(activity.bookingStatus)}">${statuses[activity.bookingStatus] || 'Planned'}</span></div>
+      ${activity.cost ? `<p class="activity-cost">${activity.cost.estimate ? 'Estimated' : 'Cost'}: ${costText(activity.cost)}${activity.cost.note ? ` (${escapeHtml(activity.cost.note)})` : ''}</p>` : ''}
+      ${activity.costPending ? '<p class="activity-cost">Price not provided. Estimate pending.</p>' : ''}
       ${(activity.officialUrl || activity.bookingUrl) ? `<a class="official-link" href="${escapeHtml(activity.officialUrl || activity.bookingUrl)}" target="_blank" rel="noreferrer">Official site ${icon('external', 12)}</a>` : ''}
+      ${activity.mapUrl ? `<a class="official-link" href="${escapeHtml(activity.mapUrl)}" target="_blank" rel="noreferrer">Directions ${icon('car', 12)}</a>` : ''}
     </div>
   </div>`
   const dayHtml = (day, index) => {
     const image = `./images/${escapeHtml(day.image || 'melbourne-hero.webp')}`
     const expanded = openDays.has(day.id)
-    const showDirections = day.mapWaypoints?.length || day.mapEnd
+    const hasRoute = Boolean(day.mapStart || day.mapWaypoints?.length || day.mapEnd)
+    const showDirections = Boolean(day.mapWaypoints?.length || (day.mapStart && day.mapEnd && day.mapStart !== day.mapEnd))
     const sparkle = day.category === 'fireworks' ? `<div class="fireworks-art" aria-hidden="true">${icon('sparkle', 58, 'sparkle-one')}${icon('sparkle', 34, 'sparkle-two')}</div>` : ''
-    return `<article id="day-${escapeHtml(day.id)}" class="day-row ${index % 2 ? 'right' : 'left'} theme-${escapeHtml(day.category)} ${day.category === 'fireworks' ? 'fireworks' : ''}">
+    const flexibleClass = day.flexible ? 'flexible-day' : ''
+    const optionalMarkup = day.optionalActivities?.length ? `<div class="optional-block"><button class="optional-toggle" type="button" data-optional-toggle="${escapeHtml(day.id)}" aria-expanded="false" aria-controls="optional-${escapeHtml(day.id)}"><span>Optional ideas</span><small>${day.optionalActivities.length} ${day.optionalActivities.length === 1 ? 'option' : 'options'}</small>${icon('down', 15)}</button><div class="optional-panel" id="optional-${escapeHtml(day.id)}" hidden>${day.optionalActivities.map(activityHtml).join('')}</div></div>` : ''
+    const routeLabel = `${day.mapStart || trip.homeBase} to ${day.mapEnd || day.mapStart || trip.homeBase}`
+    return `<article id="day-${escapeHtml(day.id)}" class="day-row ${index % 2 ? 'right' : 'left'} theme-${escapeHtml(day.category)} ${day.category === 'fireworks' ? 'fireworks' : ''} ${flexibleClass}">
       <div class="day-marker"><span>${String(index + 1).padStart(2, '0')}</span></div>
       <div class="day-card">
         <div class="card-image-wrap" role="button" tabindex="0" data-photo="${image}" aria-label="View larger photograph for ${escapeHtml(day.title)}">
@@ -76,9 +87,11 @@
           ${sparkle}
           <span class="image-index">MELBOURNE JOURNAL&nbsp; / &nbsp;${String(index + 1).padStart(2, '0')}</span>
           <span class="category-pill">${categories[day.category]}</span>
+          ${day.category === 'fireworks' ? '<span class="year-transition">2026 to 2027</span>' : ''}
         </div>
         <div class="card-content">
           <div class="card-date"><span>${weekday(day.date)}</span><i></i>${formatDate(day.date, { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+          <div class="day-meta"><span class="intensity-tag intensity-${escapeHtml(day.intensity.toLowerCase().replace(/[^a-z]+/g, '-'))}">${escapeHtml(day.intensity)} day</span><span class="overnight-tag">${icon('bed', 13)} ${day.overnight === 'Return flight' ? 'Return flight overnight' : `Overnight in ${escapeHtml(day.overnight)}`}</span></div>
           <h3>${escapeHtml(day.title)}</h3>
           <p class="day-description">${escapeHtml(day.description)}</p>
           <div class="highlights">${day.highlights.map(item => `<span>${escapeHtml(item)}</span>`).join('')}</div>
@@ -88,14 +101,33 @@
           </button>
           <div class="schedule" id="schedule-${escapeHtml(day.id)}" ${expanded ? '' : 'hidden'}>
             ${day.activities.map(activityHtml).join('')}
+            ${day.travel ? `<p class="travel-note"><span>GETTING AROUND</span>${escapeHtml(day.travel)}</p>` : ''}
             ${day.travelNote ? `<p class="travel-note"><span>GOOD TO KNOW</span>${escapeHtml(day.travelNote)}</p>` : ''}
-            ${showDirections ? `<div class="card-footer"><a href="${escapeHtml(mapLink(day))}" target="_blank" rel="noreferrer">${icon('car', 15)} Directions ${icon('arrow', 13)}</a></div>` : ''}
+            ${optionalMarkup}
+            ${hasRoute ? `<div class="card-footer"><span class="route-label">${icon('pin', 13)} ${escapeHtml(routeLabel)}</span>${showDirections ? `<a href="${escapeHtml(mapLink(day))}" target="_blank" rel="noreferrer">${icon('car', 15)} Directions ${icon('arrow', 13)}</a>` : ''}${day.mapReturn ? `<a href="${escapeHtml(day.mapReturn)}" target="_blank" rel="noreferrer">Return route ${icon('arrow', 13)}</a>` : ''}</div>` : ''}
           </div>
         </div>
       </div>
     </article>`
   }
-  const statusCounts = Object.fromEntries(Object.keys(statuses).map(status => [status, days.flatMap(day => day.activities).filter(activity => activity.bookingStatus === status).length]))
+  const allActivities = days.flatMap(day => [...day.activities, ...(day.optionalActivities || [])])
+  const statusCounts = Object.fromEntries(Object.keys(statuses).map(status => [status, allActivities.filter(activity => activity.bookingStatus === status).length]))
+  const costItems = new Map()
+  allActivities.forEach(activity => { if (activity.cost) costItems.set(activity.cost.key || activity.id, activity.cost) })
+  const costCategories = [
+    ['plannedAttractions', 'Planned attractions'],
+    ['optionalAttractions', 'Optional attractions'],
+    ['optionalDining', 'Optional luxury dining'],
+  ]
+  const costTotals = Object.fromEntries(costCategories.map(([key]) => [key, [...costItems.values()].filter(cost => cost.category === key).reduce((total, cost) => ({ min: total.min + cost.min, max: total.max + cost.max }), { min: 0, max: 0 })]))
+  const pendingCostCounts = Object.fromEntries([...costCategories.map(([key]) => key), 'foodDrinks', 'transportParking'].map(key => [key, allActivities.filter(activity => activity.costPending && (activity.costCategory || 'plannedAttractions') === key).length]))
+  pendingCostCounts.foodDrinks = 1
+  pendingCostCounts.transportParking = 1
+  const plannedPriced = costTotals.plannedAttractions
+  const potentialPriced = [...Object.values(costTotals)].reduce((total, cost) => ({ min: total.min + cost.min, max: total.max + cost.max }), { min: 0, max: 0 })
+  const amountLabel = range => range.min === range.max ? money(range.min) : `${money(range.min)} to ${money(range.max)}`
+  const budgetRow = (label, value, pending = 0) => `<div class="budget-line"><span>${label}${pending ? `<small>${pending} estimate${pending === 1 ? '' : 's'} pending</small>` : ''}</span><strong>${value}</strong></div>`
+  const budgetMarkup = `<section class="budget-card"><div class="detail-kicker">${icon('wallet', 16)} AUD TRIP COST GUIDE</div><p class="booking-intro">Known prices from the plan, kept separate from optional extras.</p><div class="budget-total">${amountLabel(plannedPriced)}<span> priced planned attractions</span></div><div class="budget-breakdown">${budgetRow('Planned attraction estimates', amountLabel(costTotals.plannedAttractions), pendingCostCounts.plannedAttractions)}${budgetRow('Optional attractions', amountLabel(costTotals.optionalAttractions), pendingCostCounts.optionalAttractions)}${budgetRow('Optional luxury dining', amountLabel(costTotals.optionalDining))}${budgetRow('Food and drinks', 'Estimate pending')}${budgetRow('Transport and parking', 'Estimate pending')}</div><div class="budget-total potential-total">${amountLabel(potentialPriced)}<span> potential priced total</span></div><p class="estimate-note">Potential total includes optional aquarium admission and Eureka 89. Totals update from the itinerary data and exclude unpriced items still marked pending.</p></section>`
   const overview = `
     <header class="hero" id="top">
       <div class="hero-image"></div><div class="hero-grain"></div>
@@ -113,8 +145,8 @@
         </div>
         <div class="hero-stats" aria-label="Trip overview">
           <div><strong>${dayCount}</strong><span>days</span></div><div><strong>${nightCount}</strong><span>nights</span></div>
-          <div><strong>${trip.travellers}</strong><span>travellers</span></div><div><strong>${uniqueStops.size}</strong><span>stops*</span></div>
-          <div class="countdown"><strong id="countdown-value">${dayCount}d</strong><span id="countdown-label">until we set off</span></div>
+          <div><strong>${trip.travellers}</strong><span>${trip.adults} adults · ${trip.children} children</span></div><div><strong>${uniqueStops.size}</strong><span>stops*</span></div>
+          <div class="countdown"><strong id="countdown-value">${dayCount}d</strong><span id="countdown-label">until our travel day</span></div>
         </div>
       </div>
       <div class="hero-bottom wrap"><span>01 - ${String(dayCount).padStart(2, '0')}</span><span class="scroll-cue">SCROLL TO WANDER ${icon('down', 14)}</span><span>AUSTRALIA / VIC</span></div>
@@ -126,13 +158,13 @@
           <div class="journey-tools"><a class="tool-link today-link" id="today-link" href="#journey">${icon('pin')} Trip overview</a><button class="tool-link" id="expand-all" type="button">${icon('down')}<span>Expand all</span></button><button class="tool-icon" id="share-trip" type="button" aria-label="Copy or share this trip"><span class="desktop-only">Share</span>${icon('arrow', 15)}</button><button class="tool-icon" id="theme-toggle" type="button" aria-label="Switch theme">${icon('moon', 16)}</button><button class="tool-icon print-action" id="print-trip" type="button">Print</button></div>
         </div>
         <div class="journey-tree wrap"><div class="route-line" aria-hidden="true"><span></span></div>
-          <div class="journey-label">OUR ROUTE THROUGH THE CITY & BEYOND<span>${dayCount} DAYS · ${trip.travellers} TRAVELLERS</span></div>
+          <div class="journey-label">OUR ROUTE THROUGH THE CITY & BEYOND<span>${dayCount} DAYS · ${trip.adults} ADULTS · ${trip.children} CHILDREN</span></div>
           ${days.map(dayHtml).join('')}
           <div class="journey-end"><span>${formatDate(trip.endDate, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</span><i></i><strong>Until our next adventure.</strong></div>
         </div>
       </section>
       <section class="details-section" id="details"><div class="section-heading"><div><div class="eyebrow"><span></span> THE PRACTICAL MAGIC</div><h2>A few useful <em>details.</em></h2></div><p>Plans can shift. Here’s the lovely part: we have time to make this trip our own.</p></div>
-        <div class="details-grid"><div class="booking-card"><div class="detail-kicker">${icon('pin', 16)} THE BOOKING BOARD</div><p class="booking-intro">A gentle nudge for anything that needs a little planning.</p><div class="booking-counts">${Object.entries(statuses).map(([status, label]) => `<div class="booking-count"><b>${statusCounts[status]}</b><span class="status status-${status}">${label}</span></div>`).join('')}</div><p class="booking-note">Everything is still a plan until a reservation is confirmed.</p></div></div>
+        <div class="details-grid">${budgetMarkup}<div class="booking-card"><div class="detail-kicker">${icon('pin', 16)} THE BOOKING BOARD</div><p class="booking-intro">A gentle nudge for anything that needs a little planning.</p><div class="booking-counts">${Object.entries(statuses).map(([status, label]) => `<div class="booking-count"><b>${statusCounts[status]}</b><span class="status status-${status}">${label}</span></div>`).join('')}</div><p class="booking-note">Attractions and reservations stay unconfirmed until they are actually booked.</p></div></div>
       </section>
       <section class="closing-section"><div class="closing-image"></div><div class="closing-copy"><div class="eyebrow light"><span></span> UNTIL THEN, MELBOURNE</div><h2>Good things<br />are <em>on the way.</em></h2><p>${dateRange({ day: 'numeric', month: 'long', year: 'numeric' })}</p><a href="#top">Back to the beginning ${icon('arrow', 15)}</a></div><div class="closing-caption">YARRA RIVER · MELBOURNE, VICTORIA</div></section>
     </main>
@@ -154,7 +186,7 @@
     if (remaining > 0) {
       const hours = Math.floor(remaining / 3600000)
       value.textContent = `${Math.floor(hours / 24)}d ${hours % 24}h`
-      label.textContent = 'until we set off'
+      label.textContent = 'until our travel day'
     } else if (now <= tripEnd) {
       value.textContent = `${progress}%`
       label.textContent = 'of our adventure'
@@ -178,6 +210,13 @@
     else openDays.delete(id)
   }
   document.querySelectorAll('[data-toggle]').forEach(button => button.addEventListener('click', () => toggleDay(button.dataset.toggle)))
+  document.querySelectorAll('[data-optional-toggle]').forEach(button => button.addEventListener('click', () => {
+    const panel = document.querySelector(`#optional-${CSS.escape(button.dataset.optionalToggle)}`)
+    const expanded = panel.hidden
+    panel.hidden = !expanded
+    button.setAttribute('aria-expanded', String(expanded))
+    button.querySelector('svg').outerHTML = icon(expanded ? 'up' : 'down', 15)
+  }))
   document.querySelector('#expand-all').addEventListener('click', event => {
     const expand = openDays.size !== days.length
     days.forEach(day => toggleDay(day.id, expand))
@@ -232,5 +271,8 @@
     }), { rootMargin: '-30% 0px -60% 0px' })
     document.querySelectorAll('.day-row').forEach(day => observer.observe(day))
   }
-  window.addEventListener('beforeprint', () => days.forEach(day => toggleDay(day.id, true)))
+  window.addEventListener('beforeprint', () => {
+    days.forEach(day => toggleDay(day.id, true))
+    document.querySelectorAll('.optional-panel').forEach(panel => { panel.hidden = false })
+  })
 })()
