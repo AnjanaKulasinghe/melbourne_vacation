@@ -75,7 +75,9 @@
     const flexibleClass = day.flexible ? 'flexible-day' : ''
     const optionalMarkup = day.optionalActivities?.length ? `<div class="optional-block"><button class="optional-toggle" type="button" data-optional-toggle="${escapeHtml(day.id)}" aria-expanded="false" aria-controls="optional-${escapeHtml(day.id)}"><span>Optional ideas</span><small>${day.optionalActivities.length} ${day.optionalActivities.length === 1 ? 'option' : 'options'}</small>${icon('down', 15)}</button><div class="optional-panel" id="optional-${escapeHtml(day.id)}" hidden>${day.optionalActivities.map(activityHtml).join('')}</div></div>` : ''
     const routeLabel = `${day.mapStart || trip.homeBase} to ${day.mapEnd || day.mapStart || trip.homeBase}`
+    const routeSegment = index < days.length - 1 ? `<svg class="route-segment ${index % 2 ? 'reverse' : ''}" viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><path class="route-edge" d="${index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'}"/><path class="route-ribbon" d="${index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'}"/><path class="route-dashes" d="${index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'}"/></svg>` : ''
     return `<article id="day-${escapeHtml(day.id)}" class="day-row ${index % 2 ? 'right' : 'left'} theme-${escapeHtml(day.category)} ${day.category === 'fireworks' ? 'fireworks' : ''} ${flexibleClass}">
+      ${routeSegment}
       <div class="day-marker"><span>${String(index + 1).padStart(2, '0')}</span></div>
       <div class="day-card">
         <div class="card-image-wrap" role="button" tabindex="0" data-photo="${image}" aria-label="View larger photograph for ${escapeHtml(day.title)}">
@@ -137,7 +139,7 @@
         <div class="journey-sticky"><div class="date-rail" aria-label="Jump to a date">${days.map((day, index) => `<a href="#day-${escapeHtml(day.id)}" data-day-link="${escapeHtml(day.id)}" aria-label="Day ${index + 1}: ${formatDate(day.date, { day: 'numeric', month: 'short' })}"><span>${String(index + 1).padStart(2, '0')}</span><b>${formatDate(day.date, { day: 'numeric', month: 'short' })}</b></a>`).join('')}</div>
           <div class="journey-tools"><a class="tool-link today-link" id="today-link" href="#journey">${icon('pin')} Trip overview</a><button class="tool-link" id="expand-all" type="button">${icon('down')}<span>Expand all</span></button><button class="tool-icon" id="share-trip" type="button" aria-label="Copy or share this trip"><span class="desktop-only">Share</span>${icon('arrow', 15)}</button><button class="tool-icon" id="theme-toggle" type="button" aria-label="Switch theme">${icon('moon', 16)}</button><button class="tool-icon print-action" id="print-trip" type="button">Print</button></div>
         </div>
-        <div class="journey-tree wrap"><div class="route-line" aria-hidden="true"><span></span></div>
+        <div class="journey-tree wrap">
           <div class="journey-label">OUR ROUTE THROUGH THE CITY & BEYOND<span>${dayCount} DAYS · ${trip.adults} ADULTS · ${trip.children} CHILDREN</span></div>
           ${days.map(dayHtml).join('')}
           <div class="journey-end"><span>${formatDate(trip.endDate, { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</span><i></i><strong>Until our next adventure.</strong></div>
