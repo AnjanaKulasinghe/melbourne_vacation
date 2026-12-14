@@ -195,12 +195,13 @@ window.itinerary = [
   },
   {
     id: 'make-your-own', date: '2027-01-02', title: 'Make Today Our Own',
-    description: 'Keep the day free for recovery, family time or an optional indoor aquarium visit if everyone feels up for it.',
+    description: 'Take a slow day with family, then reconnect with old schoolmates in the evening. The aquarium remains an optional daytime plan.',
     category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'aquarium.webp',
-    highlights: ['Sleep in', 'No fixed commitments', 'Optional aquarium visit'],
+    highlights: ['Sleep in and family time', 'Evening catch-up with schoolmates', 'Optional aquarium visit'],
     activities: [
       moment('own-sleep', 'Morning', 'Sleep in and have a relaxed breakfast', 'Bundoora, Victoria', { bookingStatus: 'flexible' }),
       moment('own-family', 'Daytime', 'Spend time with family', 'Bundoora, Victoria', { bookingStatus: 'flexible' }),
+      moment('own-school-reunion', 'Evening', 'Reconnect with old schoolmates from D.S. College, Sri Lanka', 'Melbourne, Victoria', { bookingStatus: 'awaiting-confirmation', description: 'Meet-up time and venue to be confirmed.' }),
     ],
     optionalActivities: [
       moment('aquarium-leave', '11:00am', 'Leave for SEA LIFE Melbourne Aquarium', 'SEA LIFE Melbourne Aquarium', { bookingStatus: 'optional', mapUrl: 'https://www.google.com/maps/dir/?api=1&origin=Bundoora+VIC&destination=Bundoora+VIC&waypoints=SEA+LIFE+Melbourne+Aquarium' }),
