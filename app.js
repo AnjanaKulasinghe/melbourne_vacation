@@ -34,7 +34,6 @@
     close: '<path d="m18 6-12 12M6 6l12 12"/>',
     sparkle: '<path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1 1-2.5Z"/>',
     bed: '<path d="M2 4v16M22 4v16M2 12h20M2 8h7a4 4 0 0 1 4 4m0 0V8h4a5 5 0 0 1 5 5"/>',
-    wallet: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-5 5h2"/>',
   }
   const icon = (name, size = 15, extra = '') => `<svg class="${extra}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -56,8 +55,6 @@
     if (places.length > 2) params.set('waypoints', places.slice(1, -1).join('|'))
     return `https://www.google.com/maps/dir/?${params}`
   }
-  const money = amount => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', currencyDisplay: 'code', maximumFractionDigits: 0 }).format(amount)
-  const costText = cost => cost.min === cost.max ? money(cost.min) : `${money(cost.min)} to ${money(cost.max)}`
   const activityHtml = activity => `<div class="activity">
     <div class="activity-time">${escapeHtml(activity.time)}</div>
     <div class="activity-line"><span></span></div>
@@ -65,8 +62,6 @@
       <div class="activity-title">${escapeHtml(activity.title)}</div>
       ${activity.description ? `<p>${escapeHtml(activity.description)}</p>` : ''}
       <div class="activity-meta"><span>${icon('pin', 12)}${escapeHtml(activity.destination)}</span><span class="status status-${escapeHtml(activity.bookingStatus)}">${statuses[activity.bookingStatus] || 'Planned'}</span></div>
-      ${activity.cost ? `<p class="activity-cost">${activity.cost.estimate ? 'Estimated' : 'Cost'}: ${costText(activity.cost)}${activity.cost.note ? ` (${escapeHtml(activity.cost.note)})` : ''}</p>` : ''}
-      ${activity.costPending ? '<p class="activity-cost">Price not provided. Estimate pending.</p>' : ''}
       ${(activity.officialUrl || activity.bookingUrl) ? `<a class="official-link" href="${escapeHtml(activity.officialUrl || activity.bookingUrl)}" target="_blank" rel="noreferrer">Official site ${icon('external', 12)}</a>` : ''}
       ${activity.mapUrl ? `<a class="official-link" href="${escapeHtml(activity.mapUrl)}" target="_blank" rel="noreferrer">Directions ${icon('car', 12)}</a>` : ''}
     </div>
@@ -113,22 +108,6 @@
   }
   const allActivities = days.flatMap(day => [...day.activities, ...(day.optionalActivities || [])])
   const statusCounts = Object.fromEntries(Object.keys(statuses).map(status => [status, allActivities.filter(activity => activity.bookingStatus === status).length]))
-  const costItems = new Map()
-  allActivities.forEach(activity => { if (activity.cost) costItems.set(activity.cost.key || activity.id, activity.cost) })
-  const costCategories = [
-    ['plannedAttractions', 'Planned attractions'],
-    ['optionalAttractions', 'Optional attractions'],
-    ['optionalDining', 'Optional luxury dining'],
-  ]
-  const costTotals = Object.fromEntries(costCategories.map(([key]) => [key, [...costItems.values()].filter(cost => cost.category === key).reduce((total, cost) => ({ min: total.min + cost.min, max: total.max + cost.max }), { min: 0, max: 0 })]))
-  const pendingCostCounts = Object.fromEntries([...costCategories.map(([key]) => key), 'foodDrinks', 'transportParking'].map(key => [key, allActivities.filter(activity => activity.costPending && (activity.costCategory || 'plannedAttractions') === key).length]))
-  pendingCostCounts.foodDrinks = 1
-  pendingCostCounts.transportParking = 1
-  const plannedPriced = costTotals.plannedAttractions
-  const potentialPriced = [...Object.values(costTotals)].reduce((total, cost) => ({ min: total.min + cost.min, max: total.max + cost.max }), { min: 0, max: 0 })
-  const amountLabel = range => range.min === range.max ? money(range.min) : `${money(range.min)} to ${money(range.max)}`
-  const budgetRow = (label, value, pending = 0) => `<div class="budget-line"><span>${label}${pending ? `<small>${pending} estimate${pending === 1 ? '' : 's'} pending</small>` : ''}</span><strong>${value}</strong></div>`
-  const budgetMarkup = `<section class="budget-card"><div class="detail-kicker">${icon('wallet', 16)} AUD TRIP COST GUIDE</div><p class="booking-intro">Known prices from the plan, kept separate from optional extras.</p><div class="budget-total">${amountLabel(plannedPriced)}<span> priced planned attractions</span></div><div class="budget-breakdown">${budgetRow('Planned attraction estimates', amountLabel(costTotals.plannedAttractions), pendingCostCounts.plannedAttractions)}${budgetRow('Optional attractions', amountLabel(costTotals.optionalAttractions), pendingCostCounts.optionalAttractions)}${budgetRow('Optional luxury dining', amountLabel(costTotals.optionalDining))}${budgetRow('Food and drinks', 'Estimate pending')}${budgetRow('Transport and parking', 'Estimate pending')}</div><div class="budget-total potential-total">${amountLabel(potentialPriced)}<span> potential priced total</span></div><p class="estimate-note">Potential total includes optional aquarium admission and Eureka 89. Totals update from the itinerary data and exclude unpriced items still marked pending.</p></section>`
   const overview = `
     <header class="hero" id="top">
       <div class="hero-image"></div><div class="hero-grain"></div>
@@ -165,7 +144,7 @@
         </div>
       </section>
       <section class="details-section" id="details"><div class="section-heading"><div><div class="eyebrow"><span></span> THE PRACTICAL MAGIC</div><h2>A few useful <em>details.</em></h2></div><p>Plans can shift. Here’s the lovely part: we have time to make this trip our own.</p></div>
-        <div class="details-grid">${budgetMarkup}<div class="booking-card"><div class="detail-kicker">${icon('pin', 16)} THE BOOKING BOARD</div><p class="booking-intro">A gentle nudge for anything that needs a little planning.</p><div class="booking-counts">${Object.entries(statuses).map(([status, label]) => `<div class="booking-count"><b>${statusCounts[status]}</b><span class="status status-${status}">${label}</span></div>`).join('')}</div><p class="booking-note">Attractions and reservations stay unconfirmed until they are actually booked.</p></div></div>
+        <div class="details-grid"><div class="booking-card"><div class="detail-kicker">${icon('pin', 16)} THE BOOKING BOARD</div><p class="booking-intro">A gentle nudge for anything that needs a little planning.</p><div class="booking-counts">${Object.entries(statuses).map(([status, label]) => `<div class="booking-count"><b>${statusCounts[status]}</b><span class="status status-${status}">${label}</span></div>`).join('')}</div><p class="booking-note">Attractions and reservations stay unconfirmed until they are actually booked.</p></div></div>
       </section>
       <section class="closing-section"><div class="closing-image"></div><div class="closing-copy"><div class="eyebrow light"><span></span> UNTIL THEN, MELBOURNE</div><h2>Good things<br />are <em>on the way.</em></h2><p>${dateRange({ day: 'numeric', month: 'long', year: 'numeric' })}</p><a href="#top">Back to the beginning ${icon('arrow', 15)}</a></div><div class="closing-caption">YARRA RIVER · MELBOURNE, VICTORIA</div></section>
     </main>
