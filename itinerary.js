@@ -265,7 +265,7 @@ window.itinerary = [
     activities: [
       moment('science-breakfast', '8:00am', 'Breakfast', 'Bundoora, Victoria'),
       moment('science-leave', '9:00am', 'Leave for Scienceworks', 'Spotswood, Victoria'),
-      moment('science-arrive', '10:00am', 'Arrive at Scienceworks', 'Scienceworks, Spotswood', { bookingStatus: 'awaiting-confirmation', officialUrl: 'https://museumsvictoria.com.au/scienceworks/', cost: { key: 'scienceworks-family', category: 'plannedAttractions', min: 30, max: 30, estimate: true, note: 'Two adults at AUD 15 each. Children 16 and under are free. Special exhibits cost extra.' } }),
+      moment('science-arrive', '10:00am', 'Arrive at Scienceworks', 'Scienceworks, Spotswood', { bookingStatus: 'awaiting-confirmation', officialUrl: 'https://museumsvictoria.com.au/scienceworks/', cost: { key: 'scienceworks-family', category: 'plannedAttractions', min: 45, max: 45, estimate: true, note: 'Three adults at AUD 15 each. Children 16 and under are free. Special exhibits cost extra.' } }),
       moment('science-exhibits', '10:30am', 'Explore interactive exhibitions', 'Scienceworks, Spotswood'),
       moment('science-lunch', '12:30pm', 'Lunch', 'Scienceworks, Spotswood'),
       moment('science-return', '1:30pm to 2:30pm', 'Return to Bundoora', 'Bundoora, Victoria'),
