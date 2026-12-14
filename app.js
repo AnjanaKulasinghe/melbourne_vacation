@@ -12,7 +12,7 @@
   }
   const days = window.itinerary || []
   const root = document.querySelector('#root')
-  const openDays = new Set(['arrival', 'open-day'])
+  const openDays = new Set()
   const categories = {
     arrival: 'Arrival and travel', celebration: 'Family and celebrations', wildlife: 'Wildlife and island', city: 'City exploration',
     shopping: 'Shopping', dining: 'Dining', fireworks: 'New Year’s Eve', aquarium: 'Aquarium',
@@ -75,7 +75,8 @@
     const flexibleClass = day.flexible ? 'flexible-day' : ''
     const optionalMarkup = day.optionalActivities?.length ? `<div class="optional-block"><button class="optional-toggle" type="button" data-optional-toggle="${escapeHtml(day.id)}" aria-expanded="false" aria-controls="optional-${escapeHtml(day.id)}"><span>Optional ideas</span><small>${day.optionalActivities.length} ${day.optionalActivities.length === 1 ? 'option' : 'options'}</small>${icon('down', 15)}</button><div class="optional-panel" id="optional-${escapeHtml(day.id)}" hidden>${day.optionalActivities.map(activityHtml).join('')}</div></div>` : ''
     const routeLabel = `${day.mapStart || trip.homeBase} to ${day.mapEnd || day.mapStart || trip.homeBase}`
-    const routeSegment = index < days.length - 1 ? `<svg class="route-segment ${index % 2 ? 'reverse' : ''}" viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><path class="route-edge" d="${index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'}"/><path class="route-ribbon" d="${index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'}"/><path class="route-dashes" d="${index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'}"/></svg>` : ''
+    const routePath = index % 2 ? 'M145 0 C145 18 10 18 10 36 S170 54 170 72 S35 86 35 100' : 'M35 0 C35 18 170 18 170 36 S10 54 10 72 S145 86 145 100'
+    const routeSegment = index < days.length - 1 ? `<svg class="route-segment" viewBox="0 0 180 100" preserveAspectRatio="none" aria-hidden="true"><path class="route-stroke" d="${routePath}" /></svg>` : ''
     return `<article id="day-${escapeHtml(day.id)}" class="day-row ${index % 2 ? 'right' : 'left'} theme-${escapeHtml(day.category)} ${day.category === 'fireworks' ? 'fireworks' : ''} ${flexibleClass}">
       ${routeSegment}
       <div class="day-marker"><span>${String(index + 1).padStart(2, '0')}</span></div>
