@@ -50,6 +50,7 @@
   const dateRange = options => `${formatDate(trip.startDate, options)} - ${formatDate(trip.endDate, options)}`
   const uniqueStops = new Set(days.flatMap(day => [...day.activities, ...(day.optionalActivities || [])].map(activity => activity.destination).filter(place => !['Melbourne', 'Bundoora, Victoria', 'Melbourne CBD'].includes(place))))
   const mapLink = (day) => {
+    if (day.fullDayMapUrl) return day.fullDayMapUrl
     const places = [day.mapStart || trip.homeBase, ...(day.mapWaypoints || []), day.mapEnd || day.mapStart || trip.homeBase]
     const params = new URLSearchParams({ api: '1', origin: places[0], destination: places[places.length - 1], travelmode: day.mapMode || 'driving' })
     if (places.length > 2) params.set('waypoints', places.slice(1, -1).join('|'))
@@ -104,7 +105,7 @@
             ${day.travel ? `<p class="travel-note"><span>GETTING AROUND</span>${escapeHtml(day.travel)}</p>` : ''}
             ${day.travelNote ? `<p class="travel-note"><span>GOOD TO KNOW</span>${escapeHtml(day.travelNote)}</p>` : ''}
             ${optionalMarkup}
-            ${hasRoute ? `<div class="card-footer"><span class="route-label">${icon('pin', 13)} ${escapeHtml(routeLabel)}</span>${showDirections ? `<a href="${escapeHtml(mapLink(day))}" target="_blank" rel="noreferrer">${icon('car', 15)} Directions ${icon('arrow', 13)}</a>` : ''}${day.mapReturn ? `<a href="${escapeHtml(day.mapReturn)}" target="_blank" rel="noreferrer">Return route ${icon('arrow', 13)}</a>` : ''}</div>` : ''}
+            ${hasRoute ? `<div class="card-footer"><span class="route-label">${icon('pin', 13)} ${escapeHtml(routeLabel)}</span>${showDirections ? `<a href="${escapeHtml(mapLink(day))}" target="_blank" rel="noreferrer">${icon('car', 15)} ${day.fullDayMapUrl ? 'Full day Google Maps route' : 'Directions'} ${icon('arrow', 13)}</a>` : ''}${day.mapReturn ? `<a href="${escapeHtml(day.mapReturn)}" target="_blank" rel="noreferrer">Return route ${icon('arrow', 13)}</a>` : ''}</div>` : ''}
           </div>
         </div>
       </div>
