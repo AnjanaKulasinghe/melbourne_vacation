@@ -146,20 +146,32 @@
         </div>
       <div class="hero-map-art" aria-hidden="true"><svg viewBox="0 0 700 460" role="presentation">
         <path class="map-water" d="M42 302C74 270 46 226 94 206c36-16 56-62 112-47 42 11 50 46 89 38 34-7 59-51 99-33 31 15 27 49 68 44 51-7 65-50 112-35 41 13 34 47 76 46 22 0 39 22 29 43-13 25-7 65-45 75-30 8-50 33-90 23-43-11-60 29-103 10-38-17-56 4-92-5-49-12-69 22-111 8-36-11-61 16-103 4-43-12-75-45-93-77Z"/>
-        <path class="hero-route" d="M92 318C145 333 145 256 221 260s72 62 128 14 14-100 97-102 65 72 119 38 40-84 87-91"/>
-        <g class="route-stop" transform="translate(94 318)"><circle r="12"/><circle r="4"/></g>
-        <g class="route-stop" transform="translate(221 260)"><circle r="12"/><circle r="4"/></g>
-        <g class="route-stop" transform="translate(349 274)"><circle r="12"/><circle r="4"/></g>
-        <g class="route-stop" transform="translate(446 172)"><circle r="12"/><circle r="4"/></g>
-        <g class="route-stop" transform="translate(565 210)"><circle r="12"/><circle r="4"/></g>
-        <g class="route-stop" transform="translate(652 119)"><circle r="12"/><circle r="4"/></g>
-        <g class="doodle tram" transform="translate(154 176)"><path d="M3 24h78l-5 42H8Z"/><path d="M12 30h17v15H12Zm24 0h17v15H36Zm24 0h17v15H60Z"/><path d="M40 24V10m0 0 16-5"/><circle cx="23" cy="67" r="6"/><circle cx="63" cy="67" r="6"/></g>
-        <g class="doodle koala" transform="translate(327 190)"><circle cx="12" cy="11" r="15"/><circle cx="51" cy="11" r="15"/><path d="M14 20c0-18 37-18 37 0v24c0 25-37 25-37 0Z"/><ellipse cx="33" cy="38" rx="8" ry="11"/><circle cx="24" cy="29" r="2"/><circle cx="43" cy="29" r="2"/></g>
-        <g class="doodle penguin" transform="translate(535 132)"><path d="M18 53c0-35 10-49 28-49s28 14 28 49c0 18-12 26-28 26S18 71 18 53Z"/><ellipse cx="46" cy="49" rx="16" ry="21"/><path d="m39 27 8 7 8-7M34 79l-9 6m33-6 9 6"/><circle cx="39" cy="22" r="2"/><circle cx="53" cy="22" r="2"/></g>
-        <g class="doodle train" transform="translate(397 78)"><path d="M6 44h73v31H6zM17 26h42l13 18H17zM29 12h11v14H29z"/><path d="M21 51h14v12H21Zm25 0h14v12H46Z"/><circle cx="23" cy="79" r="7"/><circle cx="64" cy="79" r="7"/><path d="M35 7c-8-8 7-10 0-17m20 17c-8-8 7-10 0-17"/></g>
-        <g class="doodle fireworks-doodle" transform="translate(560 55)"><path d="M32 0v15m0 34v15M0 32h15m34 0h15M9 9l11 11m24 24 11 11m0-46L44 20M20 44 9 55"/><circle cx="32" cy="32" r="9"/></g>
-        <g class="gum-leaf" transform="translate(83 113)"><path d="M0 42C9 17 28 6 49 0c0 28-13 48-43 51m3-2L32 19"/><path d="M45 55c11-18 31-26 55-26-6 27-23 42-54 39m0-3 31-22"/></g>
-      </svg><span class="map-caption caption-city">MELBOURNE</span><span class="map-caption caption-island">PHILLIP ISLAND</span><span class="map-caption caption-forest">PUFFING BILLY</span></div>
+        <path class="map-bay" d="M127 277c30-15 48-42 79-38 31 5 34 30 61 36 20 4 33 22 26 41-7 20-36 31-59 26-18-4-29-19-49-17-25 2-39-9-58-20-15-9-16-21 0-28Z"/>
+        <path class="route-underlay" d="M77 220c39-3 67-39 105-47 38-8 56 28 92 35 42 8 57 37 91 24 31-11 44-47 81-42 43 5 39 48 77 62 39 14 82-7 101-41 18-32 68-26 71 8 4 36-45 48-65 68-25 24-43 51-81 52-33 1-54 37-91 45-42 10-69-23-107-34-34-10-57 8-91-2-34-11-55-40-91-33-32 6-63 13-86-9-23-21-30-59-6-86Z"/>
+        <path class="hero-route" d="M77 220c39-3 67-39 105-47 38-8 56 28 92 35 42 8 57 37 91 24 31-11 44-47 81-42 43 5 39 48 77 62 39 14 82-7 101-41 18-32 68-26 71 8 4 36-45 48-65 68-25 24-43 51-81 52-33 1-54 37-91 45-42 10-69-23-107-34-34-10-57 8-91-2-34-11-55-40-91-33-32 6-63 13-86-9-23-21-30-59-6-86Z"/>
+        <g class="route-stop route-start" transform="translate(77 220)"><circle r="14"/><circle r="5"/></g>
+        <g class="route-stop" transform="translate(182 173)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(274 208)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(365 232)"><circle r="13"/><circle r="5"/></g>
+        <g class="route-stop" transform="translate(446 190)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(523 252)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(609 211)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(528 307)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(437 352)"><circle r="12"/><circle r="4"/></g>
+        <g class="route-stop" transform="translate(326 319)"><circle r="12"/><circle r="4"/></g>
+        <g class="doodle plane" transform="translate(32 184)"><path d="m2 32 28-8 20-18 7 2-9 18 28-4 5 5-33 10-8 18-6-1 2-15-27 1Z"/></g>
+        <g class="doodle home-icon" transform="translate(157 105)"><path d="m2 28 30-25 30 25v36H2Z"/><path d="M24 64V42h17v22M12 31h12v12H12Zm29 0h12v12H41Z"/></g>
+        <g class="doodle cake" transform="translate(195 61)"><path d="M8 34h52v27H8zM3 30h62v9H3zM18 30V17m16 13V10m16 20V17"/><path d="M18 13c-5-5 5-6 0-11m16 5c-5-5 5-6 0-11m16 17c-5-5 5-6 0-11"/></g>
+        <g class="doodle market-doodle" transform="translate(273 132)"><path d="M4 27h58v35H4zM1 27l8-17h48l8 17Z"/><path d="M9 27v35m16-35v35m17-35v35m17-35v35"/><circle cx="18" cy="20" r="4"/><circle cx="32" cy="18" r="5"/><circle cx="47" cy="20" r="4"/></g>
+        <g class="doodle tram" transform="translate(305 218)"><path d="M3 24h62l-4 37H8Z"/><path d="M10 30h13v13H10Zm19 0h13v13H29Zm19 0h13v13H48Z"/><path d="M32 24V10m0 0 14-5"/><circle cx="20" cy="62" r="5"/><circle cx="51" cy="62" r="5"/></g>
+        <g class="doodle science-doodle" transform="translate(93 305)"><circle cx="34" cy="31" r="7"/><ellipse cx="34" cy="31" rx="29" ry="12"/><ellipse cx="34" cy="31" rx="29" ry="12" transform="rotate(60 34 31)"/><ellipse cx="34" cy="31" rx="29" ry="12" transform="rotate(120 34 31)"/><circle cx="61" cy="17" r="4"/><circle cx="8" cy="32" r="4"/></g>
+        <g class="doodle koala" transform="translate(445 275)"><circle cx="12" cy="11" r="13"/><circle cx="47" cy="11" r="13"/><path d="M14 20c0-18 31-18 31 0v22c0 22-31 22-31 0Z"/><ellipse cx="30" cy="36" rx="7" ry="9"/><circle cx="22" cy="28" r="2"/><circle cx="38" cy="28" r="2"/></g>
+        <g class="doodle penguin" transform="translate(555 232)"><path d="M13 44c0-29 8-41 22-41s22 12 22 41c0 15-9 22-22 22S13 59 13 44Z"/><ellipse cx="35" cy="41" rx="12" ry="17"/><path d="m29 24 6 6 6-6M26 66l-7 5m25-5 7 5"/><circle cx="30" cy="20" r="2"/><circle cx="40" cy="20" r="2"/></g>
+        <g class="doodle train" transform="translate(536 90)"><path d="M6 40h66v29H6zM16 23h38l12 17H16zM27 10h10v13H27z"/><path d="M18 47h13v11H18Zm23 0h13v11H41Z"/><circle cx="21" cy="73" r="6"/><circle cx="59" cy="73" r="6"/><path d="M34 5c-7-7 6-8 0-14m17 14c-7-7 6-8 0-14"/></g>
+        <g class="doodle tower" transform="translate(376 176)"><path d="M28 4h15v13H28zm-8 13h31l7 51H13zM10 68h53M19 33h33M22 48h27M23 64l10-31m19 31L42 33M15 54h48"/><path d="M32 4V-7h7V4"/></g>
+        <g class="doodle fireworks-doodle" transform="translate(600 61)"><path d="M25 0v12m0 27v12M0 25h12m27 0h12M7 7l9 9m18 18 9 9m0-36-9 9M16 34 7 43"/><circle cx="25" cy="25" r="7"/></g>
+        <g class="gum-leaf" transform="translate(76 91)"><path d="M0 35C8 15 24 5 42 0c0 24-12 41-37 44m3-2L27 16"/><path d="M39 47c10-16 27-23 47-23-5 24-20 37-46 35m0-3 27-20"/></g>
+      </svg><span class="map-caption caption-home">BUNDOORA HOME BASE</span><span class="map-caption caption-city">MELBOURNE CBD + SCIENCEWORKS</span><span class="map-caption caption-wildlife">CLYDE NORTH + MOONLIT</span><span class="map-caption caption-coast">BRIGHTON + ST KILDA</span><span class="map-caption caption-docklands">DOCKLANDS FIREWORKS</span><span class="map-caption caption-forest">PUFFING BILLY</span><span class="map-caption caption-skydeck">SKYDECK + EUREKA 89</span></div>
           <a class="hero-cta" href="#journey">Explore the journey ${icon('arrow', 17)}</a>
         <div class="hero-stats" aria-label="Trip overview">
           <div><strong>${dayCount}</strong><span>days</span></div><div><strong>${nightCount}</strong><span>nights</span></div>

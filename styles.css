@@ -48,17 +48,21 @@
 .hero-map-art{position:absolute;z-index:1;right:1%;top:16%;width:min(57vw,730px);height:70%;filter:drop-shadow(0 9px 0 rgba(47,45,52,.08));transform:rotate(2deg)}
 .hero-map-art svg{width:100%;height:100%;overflow:visible}
 .map-water{fill:#dff3ed;stroke:#34313a;stroke-width:7;stroke-linejoin:round}
+.map-bay{fill:#a9dce2;stroke:#34313a;stroke-width:4;stroke-linejoin:round}
+.route-underlay{fill:none;stroke:#fff8e8;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
 .hero-route{fill:none;stroke:#ff594e;stroke-width:7;stroke-dasharray:2 12;stroke-linecap:round;stroke-linejoin:round}
 .route-stop circle:first-child{fill:#fff8dc;stroke:#34313a;stroke-width:4}.route-stop circle:last-child{fill:#ff594e;stroke:#34313a;stroke-width:2}
+.route-start circle:first-child{fill:#ffd667;stroke-width:5}.route-start circle:last-child{fill:#34313a}
 .doodle{stroke:#34313a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.plane{fill:#ffcf5b}.home-icon{fill:#ffad77}.cake{fill:#ff8b77}.market-doodle{fill:#9bcf96}.market-doodle circle{fill:#ffd667}.science-doodle{fill:#b9e5ed}.science-doodle ellipse{fill:none;stroke:#34313a;stroke-width:3}.science-doodle circle{fill:#ff6b5d}.tower{fill:#ff705e}.tower path:nth-child(2){fill:#f4bd5b}.tower path:nth-child(3){fill:none}
 .tram{fill:#ff705e}.tram path:nth-child(2){fill:#c9f0e9}.tram circle{fill:#34313a}
 .koala{fill:#abb9b8}.koala ellipse{fill:#39434a}.koala circle:nth-of-type(n+3){fill:#34313a}
 .penguin{fill:#47576a}.penguin ellipse{fill:#fff7da}.penguin path{fill:#ffb13d}.penguin circle{fill:#fff}
 .train{fill:#f5a847}.train path:nth-child(2){fill:#d9f0e7}.train circle{fill:#34313a}
 .fireworks-doodle{fill:none;stroke:#ff594e;stroke-width:6}.fireworks-doodle circle{fill:#ffd15c;stroke:#34313a;stroke-width:3}
 .gum-leaf{fill:#77b77b;stroke:#34313a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.map-caption{position:absolute;padding:8px 13px;border:2px solid #34313a;border-radius:10px 13px 9px 12px;background:#ffe277;color:#34313a;font-size:11px;font-weight:900;letter-spacing:.12em;box-shadow:3px 4px 0 #34313a}
-.caption-city{left:22%;top:62%;transform:rotate(-6deg)}.caption-island{left:57%;top:43%;background:#ffaaa0;transform:rotate(5deg)}.caption-forest{right:2%;top:22%;background:#aee0b1;transform:rotate(-7deg)}
+.map-caption{position:absolute;z-index:2;padding:6px 10px;border:2px solid #34313a;border-radius:10px 13px 9px 12px;background:#ffe277;color:#34313a;font-size:10px;font-weight:900;letter-spacing:.07em;box-shadow:3px 4px 0 #34313a;white-space:nowrap}
+.caption-home{left:3%;top:60%;transform:rotate(-5deg)}.caption-city{left:30%;top:37%;background:#fff0b9;transform:rotate(3deg)}.caption-wildlife{right:3%;top:68%;background:#aee0b1;transform:rotate(-4deg)}.caption-coast{left:38%;top:82%;background:#ffaaa0;transform:rotate(4deg)}.caption-docklands{left:2%;top:22%;background:#ffd4b0;transform:rotate(-6deg)}.caption-forest{right:0;top:18%;background:#aee0b1;transform:rotate(-7deg)}.caption-skydeck{right:2%;top:48%;background:#ffaaa0;transform:rotate(5deg)}
 .journey-section{position:relative;background:#fff8e8;padding-top:92px;overflow:hidden}
 .journey-section:before,.journey-section:after{position:absolute;content:'';pointer-events:none;border:3px solid #d7ebd9;border-radius:50%;width:270px;height:120px;opacity:.62;transform:rotate(-23deg)}
 .journey-section:before{left:-130px;top:220px}.journey-section:after{right:-150px;top:880px;transform:rotate(24deg)}
