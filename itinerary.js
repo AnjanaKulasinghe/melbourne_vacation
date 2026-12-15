@@ -7,7 +7,7 @@ window.itinerary = [
   {
     id: 'arrival', date: '2026-12-25', title: 'Our Australian Adventure Begins',
     description: 'Arrive in Melbourne on Christmas night, reunite with family and settle into the Bundoora home base.',
-    category: 'arrival', intensity: 'Light', overnight: 'Bundoora', image: 'melbourne-hero.webp',
+    category: 'arrival', intensity: 'Light', overnight: 'Bundoora', image: 'melbourne-welcome.webp',
     highlights: ['Christmas family reunion', 'Arrival in Australia', 'A gentle first night'],
     activities: [
       moment('arrival-flight', 'Late night', 'Land at Melbourne Airport', 'Melbourne Airport', { bookingStatus: 'awaiting-confirmation', description: 'Exact arrival time is still to be confirmed.' }),
@@ -23,7 +23,7 @@ window.itinerary = [
   {
     id: 'birthday', date: '2026-12-26', title: 'Family Reunion & Birthday Celebrations',
     description: 'Take an easy first day together, then head to Clyde North for the birthday party and an overnight stay.',
-    category: 'celebration', intensity: 'Light', overnight: 'Clyde North', image: 'melbourne-hero.webp',
+    category: 'celebration', intensity: 'Light', overnight: 'Clyde North', image: 'family-birthday.webp',
     highlights: ['Family lunch', 'Birthday party at 7:00pm', 'Overnight in Clyde North'],
     activities: [
       moment('birthday-wake', '10:30am', 'Wake up and have breakfast', 'Bundoora, Victoria'),
@@ -62,7 +62,7 @@ window.itinerary = [
   {
     id: 'slow-day', date: '2026-12-28', title: 'A Slow Summer Day',
     description: 'Enjoy a flexible, relaxed day with family around Bundoora.',
-    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'melbourne-hero.webp',
+    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'family-relax.webp',
     highlights: ['Late breakfast', 'Time with family', 'No fixed bookings'],
     activities: [
       moment('slow-breakfast', 'Late morning', 'Enjoy a relaxed breakfast', 'Bundoora, Victoria', { bookingStatus: 'flexible' }),
@@ -107,7 +107,7 @@ window.itinerary = [
   {
     id: 'open-day', date: '2026-12-30', title: 'A Day Without Plans',
     description: 'Leave the daytime open for spontaneous family activities, shopping or rest. A special dinner is only an option.',
-    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'melbourne-hero.webp',
+    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'shopping-dinner.webp',
     highlights: ['No fixed daytime plans', 'Family time', 'Optional skyline dinner'],
     activities: [
       moment('open-breakfast', 'Morning', 'Relaxed breakfast', 'Bundoora, Victoria', { bookingStatus: 'flexible' }),
@@ -182,7 +182,7 @@ window.itinerary = [
   {
     id: 'make-your-own', date: '2027-01-02', title: 'Make Today Our Own',
     description: 'Take a slow day with family, then reconnect with old schoolmates in the evening. The aquarium remains an optional daytime plan.',
-    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'aquarium.webp',
+    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'school-reunion.webp',
     highlights: ['Sleep in and family time', 'Evening catch-up with schoolmates', 'Optional aquarium visit'],
     activities: [
       moment('own-sleep', 'Morning', 'Sleep in and have a relaxed breakfast', 'Bundoora, Victoria', { bookingStatus: 'flexible' }),
@@ -235,7 +235,7 @@ window.itinerary = [
   {
     id: 'wheelers-return', date: '2027-01-04', title: 'A Slow Morning, Sky-High Evening',
     description: 'Ease into the day with breakfast in Wheelers Hill, return to Bundoora to rest, then enjoy Melbourne Skydeck and a special dinner at Eureka 89.',
-    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'melbourne-hero.webp',
+    category: 'relaxation', intensity: 'Light', overnight: 'Bundoora', flexible: true, image: 'skydeck-eureka.webp',
     highlights: ['Relaxed breakfast in Wheelers Hill', 'Melbourne Skydeck admission included', 'Three-course dinner at Eureka 89'],
     activities: [
       moment('wheelers-wake', 'Morning', 'Relax and have breakfast', 'Wheelers Hill, Victoria', { bookingStatus: 'flexible' }),
@@ -280,7 +280,7 @@ window.itinerary = [
   {
     id: 'departure', date: '2027-01-06', title: 'Until Next Time, Melbourne',
     description: 'Enjoy a final breakfast with family, keep close to Bundoora and leave for the airport with plenty of time.',
-    category: 'departure', intensity: 'Light', overnight: 'Return flight', image: 'melbourne-hero.webp',
+    category: 'departure', intensity: 'Light', overnight: 'Return flight', image: 'goodbye-melbourne.webp',
     highlights: ['Final family time', 'Last Australian souvenirs', 'Return flight to Auckland'],
     activities: [
       moment('departure-breakfast', 'Morning', 'Breakfast with family', 'Bundoora, Victoria'),
