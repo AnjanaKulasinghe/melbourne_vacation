@@ -7,7 +7,7 @@ window.itinerary = [
   {
     id: 'arrival', date: '2026-12-25', title: 'Our Australian Adventure Begins',
     description: 'Arrive in Melbourne on Christmas night, reunite with family and settle into the Bundoora home base.',
-    category: 'arrival', intensity: 'Light', overnight: 'Bundoora', image: 'melbourne-welcome.webp',
+    category: 'arrival', intensity: 'Light', overnight: 'Bundoora', image: 'melbourne-welcome.webp?v=2',
     highlights: ['Christmas family reunion', 'Arrival in Australia', 'A gentle first night'],
     activities: [
       moment('arrival-flight', 'Late night', 'Land at Melbourne Airport', 'Melbourne Airport', { bookingStatus: 'awaiting-confirmation', description: 'Exact arrival time is still to be confirmed.' }),
@@ -46,7 +46,7 @@ window.itinerary = [
   {
     id: 'wilsons-prom', date: '2026-12-27', title: 'Wildlife Encounters at Moonlit Sanctuary',
     description: 'Spend time in Clyde North, visit Moonlit Sanctuary to see kangaroos and koalas, then return home to Bundoora for a relaxed evening.',
-    category: 'wildlife', intensity: 'Light', overnight: 'Bundoora', image: 'wildlife.webp',
+    category: 'wildlife', intensity: 'Light', overnight: 'Bundoora', image: 'wildlife.webp?v=2',
     highlights: ['Time in Clyde North', 'Kangaroo and koala watching', 'Relaxed evening at home'],
     activities: [
       moment('prom-breakfast', 'Morning', 'Relax and have breakfast in Clyde North', 'Clyde North, Victoria', { bookingStatus: 'flexible' }),
@@ -80,7 +80,7 @@ window.itinerary = [
   {
     id: 'city', date: '2026-12-29', title: 'Discover the Heart of Melbourne',
     description: 'Start at the historic market, then explore Melbourne Central, Chinatown, laneways and the riverside.',
-    category: 'city', intensity: 'Moderate', overnight: 'Bundoora', image: 'market.webp',
+    category: 'city', intensity: 'Moderate', overnight: 'Bundoora', image: 'market.webp?v=2',
     highlights: ['Queen Victoria Market', 'Melbourne laneways', 'Southbank and the Yarra River'],
     activities: [
       moment('city-breakfast', '8:00am', 'Breakfast', 'Bundoora, Victoria'),
@@ -126,7 +126,7 @@ window.itinerary = [
   {
     id: 'new-years-eve', date: '2026-12-31', title: 'Melbourne Lights Up, Welcome 2027',
     description: 'Spend a relaxed day with family, then use public transport to join Melbourne’s waterfront New Year celebration.',
-    category: 'fireworks', intensity: 'Late night', overnight: 'Bundoora', image: 'fireworks.webp',
+    category: 'fireworks', intensity: 'Late night', overnight: 'Bundoora', image: 'fireworks.webp?v=2',
     highlights: ['Docklands waterfront', 'Family fireworks', 'Midnight countdown'],
     activities: [
       moment('nye-morning', 'Morning', 'Sleep in and relax', 'Bundoora, Victoria', { bookingStatus: 'flexible' }),
@@ -154,7 +154,7 @@ window.itinerary = [
   {
     id: 'brighton-st-kilda', date: '2027-01-01', title: 'Colourful Shores & Twilight Penguins',
     description: 'Start slowly after New Year’s Eve, visit Brighton’s bathing boxes and finish with wild penguin viewing at St Kilda.',
-    category: 'coast', intensity: 'Relaxed day, late evening', overnight: 'Bundoora', image: 'brighton.webp',
+    category: 'coast', intensity: 'Relaxed day, late evening', overnight: 'Bundoora', image: 'brighton.webp?v=2',
     highlights: ['Brighton bathing boxes', 'St Kilda Beach', 'Little penguins at twilight'],
     activities: [
       moment('shore-brunch', '11:30am', 'Wake up and have brunch', 'Bundoora, Victoria'),
@@ -203,7 +203,7 @@ window.itinerary = [
   {
     id: 'puffing-billy', date: '2027-01-03', title: 'Into the Forest, by Steam',
     description: 'Take in the Dandenong Ranges, ride Puffing Billy to Lakeside and spend the evening with friends in Wheelers Hill.',
-    category: 'railway', intensity: 'Moderate', overnight: 'Wheelers Hill', image: 'puffing-billy.webp',
+    category: 'railway', intensity: 'Moderate', overnight: 'Wheelers Hill', image: 'puffing-billy.webp?v=2',
     highlights: ['Dandenong Ranges', 'Puffing Billy Railway', 'Overnight in Wheelers Hill'],
     activities: [
       moment('billy-breakfast', '8:00am', 'Breakfast', 'Bundoora, Victoria'),
@@ -254,7 +254,7 @@ window.itinerary = [
   {
     id: 'scienceworks', date: '2027-01-05', title: 'Discover, Learn & Celebrate Our Memories',
     description: 'Enjoy an interactive science outing, pack for the journey and share a farewell dinner with family.',
-    category: 'science', intensity: 'Moderate', overnight: 'Bundoora', image: 'scienceworks.webp',
+    category: 'science', intensity: 'Moderate', overnight: 'Bundoora', image: 'scienceworks.webp?v=2',
     highlights: ['Hands-on science', 'Pack and prepare', 'Farewell family dinner'],
     activities: [
       moment('science-breakfast', '8:00am', 'Breakfast', 'Bundoora, Victoria'),
