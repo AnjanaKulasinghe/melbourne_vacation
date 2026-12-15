@@ -7,7 +7,7 @@ window.itinerary = [
   {
     id: 'arrival', date: '2026-12-25', title: 'Our Australian Adventure Begins',
     description: 'Arrive in Melbourne on Christmas night, reunite with family and settle into the Bundoora home base.',
-    category: 'arrival', intensity: 'Light', overnight: 'Bundoora', image: 'melbourne-welcome.webp?v=2',
+    category: 'arrival', intensity: 'Light', overnight: 'Bundoora', image: 'melbourne-welcome.webp?v=3',
     highlights: ['Christmas family reunion', 'Arrival in Australia', 'A gentle first night'],
     activities: [
       moment('arrival-flight', 'Late night', 'Land at Melbourne Airport', 'Melbourne Airport', { bookingStatus: 'awaiting-confirmation', description: 'Exact arrival time is still to be confirmed.' }),
