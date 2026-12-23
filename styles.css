@@ -172,6 +172,7 @@
 .booking-count .status-optional{background:#eadfff;color:#34313a}
 .booking-count .status-flexible{background:#e2f1d3;color:#34313a}
 .booking-count .status-confirmed{background:#d6f0dd;color:#34313a}
+.booking-count .status-missed{background:#ffd5cf;color:#34313a}
 .booking-count .status-free{background:#ffd9ce;color:#34313a}
 @media(max-width:480px){.booking-card{padding:20px 16px}.booking-intro{margin:15px 0 19px}.booking-counts{grid-template-columns:minmax(0,1fr)}}
 .closing-copy>p{color:#34313a}
@@ -238,6 +239,7 @@
 .night-mode .booking-count .status-optional{background:#493d5c;color:#eee3ff}
 .night-mode .booking-count .status-flexible{background:#3c503e;color:#e4f1d5}
 .night-mode .booking-count .status-confirmed{background:#304b39;color:#d9f0de}
+.night-mode .booking-count .status-missed{background:#5b3734;color:#ffe0da}
 .night-mode .booking-count .status-free{background:#62433b;color:#ffded5}
 .topbar{justify-content:space-between;gap:20px;border-bottom:2px dashed rgba(52,49,58,.35)}
 .wordmark{gap:12px;color:#302e35;letter-spacing:0;text-decoration:none}

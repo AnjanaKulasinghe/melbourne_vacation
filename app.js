@@ -35,7 +35,7 @@
   }
   const statuses = {
     planned: 'Planned', 'booking-required': 'Booking required', 'awaiting-confirmation': 'Awaiting confirmation',
-    optional: 'Optional', flexible: 'Flexible', confirmed: 'Confirmed', free: 'Free admission',
+    optional: 'Optional', flexible: 'Flexible', confirmed: 'Confirmed', missed: 'Missed booking', free: 'Free admission',
   }
   const iconPaths = {
     down: '<path d="m6 9 6 6 6-6"/>',
@@ -195,7 +195,7 @@
         </div>
       </section>
       <section class="details-section" id="details"><div class="section-heading"><div><div class="eyebrow"><span></span> THE PRACTICAL MAGIC</div><h2>A few useful <em>details.</em></h2></div><p>Plans can shift. Here’s the lovely part: we have time to make this trip our own.</p></div>
-        <div class="details-grid"><div class="booking-card"><div class="detail-kicker">${icon('pin', 16)} THE BOOKING BOARD</div><p class="booking-intro">A gentle nudge for anything that needs a little planning.</p><div class="booking-counts">${Object.entries(statuses).map(([status, label]) => `<div class="booking-count"><b>${statusCounts[status]}</b><span class="status status-${status}">${label}</span></div>`).join('')}</div><p class="booking-note">Attractions and reservations stay unconfirmed until they are actually booked.</p></div></div>
+        <div class="details-grid"><div class="booking-card"><div class="detail-kicker">${icon('pin', 16)} THE BOOKING BOARD</div><p class="booking-intro">A gentle nudge for anything that needs a little planning.</p><div class="booking-counts">${Object.entries(statuses).map(([status, label]) => `<div class="booking-count"><b>${statusCounts[status]}</b><span class="status status-${status}">${label}</span></div>`).join('')}</div><p class="booking-note">Check the board for confirmed bookings and anything that still needs attention.</p></div></div>
       </section>
       <section class="closing-section"><div class="closing-image"></div><div class="closing-copy"><div class="eyebrow light"><span></span> UNTIL THEN, MELBOURNE</div><h2>Good things<br />are <em>on the way.</em></h2><p>${dateRange({ day: 'numeric', month: 'long', year: 'numeric' })}</p><a href="#top">Back to the beginning ${icon('arrow', 15)}</a></div><div class="closing-caption">YARRA RIVER · MELBOURNE, VICTORIA</div></section>
     </main>
